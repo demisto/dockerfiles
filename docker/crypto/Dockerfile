@@ -2,7 +2,7 @@
 
 # Note: use this image as a base if you are dependent upon cryptography
 # See teams image for an example.
-FROM demisto/python3:3.12.16.14740428
+FROM demisto/python3:3.12.16.15110613
 
 COPY requirements.txt .
 
