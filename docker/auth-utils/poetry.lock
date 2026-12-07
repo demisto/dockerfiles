@@ -996,21 +996,15 @@ signedtoken = ["cryptography (>=3.0.0)", "pyjwt (>=2.0.0,<3)"]
 
 [[package]]
 name = "pem"
-version = "23.1.0"
+version = "26.1.0"
 description = "PEM file parsing in Python."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "pem-23.1.0-py3-none-any.whl", hash = "sha256:78bbb1e75b737891350cb9499cbba31da5d59545f360f44163c0bc751cad55d3"},
-    {file = "pem-23.1.0.tar.gz", hash = "sha256:06503ff2441a111f853ce4e8b9eb9d5fedb488ebdbf560115d3dd53a1b4afc73"},
+    {file = "pem-26.1.0-py3-none-any.whl", hash = "sha256:440a32eff595c324e2b0654b003183d764c88081c4dd16c95abfc48a7e2f2588"},
+    {file = "pem-26.1.0.tar.gz", hash = "sha256:98aa6b7581b782848a46e6a7429c46e1f30bc232558be43ebdc717b7f0fe18d5"},
 ]
-
-[package.extras]
-dev = ["pem[tests,types]", "twisted[tls]"]
-docs = ["furo", "myst-parser", "sphinx", "sphinx-notfound-page", "twisted[tls]"]
-tests = ["certifi", "coverage[toml] (>=5.0.2)", "pretend", "pyopenssl", "pytest"]
-types = ["mypy", "twisted", "types-pyopenssl"]
 
 [[package]]
 name = "portalocker"
