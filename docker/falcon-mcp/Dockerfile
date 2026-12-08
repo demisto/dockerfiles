@@ -1,5 +1,5 @@
 
-FROM demisto/python3:3.12.12.6875480
+FROM demisto/python3:3.12.16.15587674
 
 COPY requirements.txt .
 
