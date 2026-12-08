@@ -1,4 +1,4 @@
-# Last modified: 2026-11-17T05:51:20.705709+00:00
+# Last modified: 2026-12-08T12:40:06.730221+00:00
 FROM demisto/faker3:1.0.0.14788468 AS build
 RUN mkdir -p /perf
 COPY script.py /perf
@@ -6,7 +6,7 @@ COPY script.py /perf
 WORKDIR /perf
 RUN python -u script.py
 
-FROM demisto/python3:3.12.16.14740428
+FROM demisto/python3:3.12.16.15587674
 RUN mkdir -p /perf
 WORKDIR /perf
 COPY --from=build /perf/ips.csv .
