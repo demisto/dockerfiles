@@ -1,4 +1,4 @@
-# Last modified: 2026-12-08T23:09:56.851932+00:00
+# Last modified: 2026-12-08T23:51:42.068439+00:00
 FROM demisto/python3-deb:3.12.16.15586092
 
 WORKDIR /content
@@ -53,6 +53,15 @@ RUN apt-get update && apt-get -y --no-install-recommends upgrade && apt-get inst
     && npm ci \
     && npm install -g jsdoc-to-markdown@9.1.3 \
     && npm list \
+    # Replace tar in npm bundle at the very end to avoid breaking npm install commands
+    && mkdir -p /tmp/tar-update && cd /tmp/tar-update \
+    && npm init -y && npm install tar@8.0.2 \
+    && rm -rf "$NPM_BUNDLE/tar" \
+    && cp -a node_modules/tar "$NPM_BUNDLE/tar" \
+    && rm -rf node_modules/tar \
+    && mkdir -p "$NPM_BUNDLE/tar/node_modules" \
+    && cp -a node_modules/. "$NPM_BUNDLE/tar/node_modules/" \
+    && cd /content && rm -rf /tmp/tar-update \
     && demisto-sdk --version
 
 # Default demisto-sdk help
