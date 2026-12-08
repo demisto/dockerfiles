@@ -1,5 +1,5 @@
-# Last modified: 2026-11-17T05:51:20.705709+00:00
-FROM demisto/faker3:1.0.0.14788468 AS build
+# Last modified: 2026-12-08T12:40:45.525323+00:00
+FROM demisto/faker3:1.0.0.15601895 AS build
 RUN mkdir -p /perf
 COPY script.py /perf
 
