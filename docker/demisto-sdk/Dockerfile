@@ -1,4 +1,4 @@
-# Last modified: 2026-12-08T05:55:48.389351+00:00
+# Last modified: 2026-12-08T10:07:02.351502+00:00
 FROM demisto/python3-deb:3.12.16.15586092
 
 WORKDIR /content
@@ -41,12 +41,20 @@ RUN apt-get update && apt-get -y --no-install-recommends upgrade && apt-get inst
     && npm install -g npm@latest \
     # npm bundles its own tar and ip-address; overrides cannot reach them
     && NPM_BUNDLE="$(npm root -g)/npm/node_modules" \
-    && for dep in tar:7.5.22 ip-address:10.7.1 brace-expansion:5.0.12; do \
-        name="${dep%:*}"; version="${dep#*:}"; \
-        rm -rf "$NPM_BUNDLE/$name" && mkdir -p "$NPM_BUNDLE/$name" \
-        && curl -fsSL "https://registry.npmjs.org/$name/-/$name-$version.tgz" \
-           | tar xz -C "$NPM_BUNDLE/$name" --strip-components=1; \
+    && mkdir -p /tmp/npm-deps && cd /tmp/npm-deps && npm init -y \
+    && npm install --no-audit --no-fund tar@8.0.2 ip-address@10.7.1 brace-expansion@5.0.12 \
+    && rm -rf "$NPM_BUNDLE/tar" "$NPM_BUNDLE/ip-address" "$NPM_BUNDLE/brace-expansion" \
+    && cp -a node_modules/tar "$NPM_BUNDLE/" \
+    && cp -a node_modules/ip-address "$NPM_BUNDLE/" \
+    && cp -a node_modules/brace-expansion "$NPM_BUNDLE/" \
+    && mkdir -p "$NPM_BUNDLE/tar/node_modules" \
+    && for dep in node_modules/*; do \
+           depname=$(basename "$dep"); \
+           if [ "$depname" != "tar" ] && [ "$depname" != "ip-address" ] && [ "$depname" != "brace-expansion" ] && [ "$depname" != ".bin" ]; then \
+               cp -a "$dep" "$NPM_BUNDLE/tar/node_modules/"; \
+           fi; \
        done \
+    && cd /content && rm -rf /tmp/npm-deps \
     # "content" collides with the public npm package name
     && node -e "const fs=require('fs'); const pkg=JSON.parse(fs.readFileSync('./package.json')); pkg.name='demisto-sdk-content-deps'; pkg.private=true; pkg.overrides={...pkg.overrides, 'linkify-it':'^5.0.1', 'markdown-it':'^14.3.2'}; fs.writeFileSync('./package.json', JSON.stringify(pkg));" \
     && npm install --package-lock-only \
