@@ -1,6 +1,6 @@
-# Last modified: 2026-11-15T05:51:22.370918+00:00
+# Last modified: 2026-12-08T12:39:21.132760+00:00
 
-FROM demisto/python3-deb:3.12.15.14089014
+FROM demisto/python3-deb:3.12.16.15586092
 
 # Basic linux utilities
 RUN apt-get update && apt-get install -y --no-install-recommends \
