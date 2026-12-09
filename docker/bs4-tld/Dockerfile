@@ -1,6 +1,8 @@
-# Last modified: 2026-12-09T06:31:45.238329+00:00
+# Last modified: 2026-12-09T07:03:39.694179+00:00
 
 FROM demisto/btfl-soup:1.0.1.15041367
+
+RUN apk add --upgrade --no-cache openssl
 
 COPY requirements.txt .
 
