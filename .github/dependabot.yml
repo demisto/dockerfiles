@@ -106,6 +106,10 @@ updates:
     schedule:
       interval: daily
   - package-ecosystem: pip
+    directory: /docker/nmap
+    schedule:
+      interval: daily
+  - package-ecosystem: pip
     directory: /docker/teams
     schedule:
       interval: daily
@@ -610,6 +614,9 @@ updates:
      interval: daily
   - package-ecosystem: pip
     directory: /docker/octoxlabs
+    ignore:
+      - dependency-name: octoxlabs
+        update-types: ["version-update:semver-major"]
     schedule:
      interval: daily
   - package-ecosystem: pip

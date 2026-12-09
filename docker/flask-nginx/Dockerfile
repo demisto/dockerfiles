@@ -1,6 +1,6 @@
-# Last modified: 2026-10-28T06:16:02.383844+00:00
+# Last modified: 2026-12-02T05:51:20.705709+00:00
 
-FROM demisto/crypto:1.0.0.14109060
+FROM demisto/crypto:1.0.0.15350938
 
 COPY requirements.txt .
 
@@ -10,7 +10,7 @@ ENV TLDEXTRACT_CACHE="/tldextractcahce"
 RUN echo "https://dl-cdn.alpinelinux.org/alpine/v3.23/main" >> /etc/apk/repositories && \
   apk update && \
   apk add "musl=~1.2.5" "musl-utils=~1.2.5" && \
-  apk --update add nginx && \
+  apk --update add "nginx>=1.30.8" && \
   nginx -v && \
   mkdir -p /run/nginx && \
   mkdir -p /var/lib/nginx/tmp/cache && \

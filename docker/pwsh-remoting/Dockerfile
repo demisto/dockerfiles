@@ -1,4 +1,4 @@
-FROM demisto/powershell-ubuntu:7.5.0.11326619
+FROM demisto/powershell-ubuntu:7.5.0.14498468
 
 RUN mkdir /root/.ssh
 #Supressing the interactive host verification prompt
