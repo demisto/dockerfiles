@@ -1,4 +1,4 @@
-# Last modified: 2026-11-03T06:14:01.908365+00:00
+# Last modified: 2026-12-09T06:31:45.238329+00:00
 
 FROM demisto/btfl-soup:1.0.1.15041367
 
