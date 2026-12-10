@@ -1,4 +1,4 @@
-# Last modified: 2026-12-08T12:38:56.830345+00:00
+# Last modified: 2026-12-09T16:42:27.481089+00:00
 FROM demisto/python3-deb:3.12.16.15586092
 RUN apt-get update && apt-get upgrade -y && apt-get -t trixie-backports install  \
     gcc g++ wget git pkg-config \
