@@ -1,6 +1,6 @@
-# Last modified: 2026-10-05T04:45:02.498905+00:00
+# Last modified: 2026-12-09T16:42:56.060783+00:00
 
-FROM demisto/crypto:1.0.0.13447173
+FROM demisto/crypto:1.0.0.15676656
 
 COPY requirements.txt .
 COPY ansible /home/demisto/ansible
