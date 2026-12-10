@@ -1,4 +1,4 @@
-# Last modified: 2026-12-09T00:50:41.895467+00:00
+# Last modified: 2026-12-09T16:42:27.481089+00:00
 
 FROM demisto/opencv:1.0.0.15637497
 
