@@ -1,5 +1,5 @@
-# Last modified: 2026-10-04T04:45:53.582232+00:00
-FROM python:3.12.14-alpine3.24
+# Last modified: 2026-12-10T00:21:53.057529+00:00
+FROM python:3.12.16-alpine3.25
 
 # Upgrade all packages to latest
 RUN apk --update --no-cache upgrade
