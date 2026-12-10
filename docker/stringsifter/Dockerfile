@@ -1,4 +1,4 @@
-# Last modified: 2026-10-26T08:55:15.749210+00:00
+# Last modified: 2026-10-28T06:16:02.383844+00:00
 FROM demisto/python3-deb:3.11.10.117398
 # because of this issue we still using 3.11 https://github.com/mandiant/stringsifter/issues/41
 
