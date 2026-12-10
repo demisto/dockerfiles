@@ -1,5 +1,5 @@
-# Last modified: 2026-10-04T04:45:53.582232+00:00
+# Last modified: 2026-11-09T05:54:27.221724+00:00
 
-FROM demisto/powershell-ubuntu:7.5.0.13451595
+FROM demisto/powershell-ubuntu:7.5.0.14498468
 
 RUN pwsh -c "Install-Module MicrosoftTeams -Force"

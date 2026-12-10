@@ -4,7 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-octoxlabs = "*"
+# Pinned below 1.0: the OctoxLabs integration in demisto/content uses the 0.x API until migrated to 1.0
+octoxlabs = "<1"
 
 [dev-packages]
 
