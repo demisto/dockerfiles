@@ -1,6 +1,6 @@
-# Last modified: 2026-10-29T05:49:37.574821+00:00
+# Last modified: 2026-12-08T20:38:01.227588+00:00
 
-FROM demisto/yarapy:1.0.0.14170433
+FROM demisto/yarapy:1.0.0.15632996
 
 COPY requirements.txt .
 
