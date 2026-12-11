@@ -1,6 +1,6 @@
-# Last modified: 2026-12-08T12:38:46.975815+00:00
+# Last modified: 2026-12-11T16:42:30.536431+00:00
 
-FROM demisto/python3-deb:3.12.16.15586092
+FROM demisto/python3-deb:3.12.16.15755182
 
 COPY requirements.txt .
 
