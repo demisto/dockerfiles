@@ -1,7 +1,7 @@
-# Last modified: 2026-11-16T05:52:41.920083+00:00
+# Last modified: 2026-12-10T16:42:48.226661+00:00
 
 
-FROM demisto/python3:3.12.16.14740428
+FROM demisto/python3:3.12.16.15725557
 
 RUN mkdir /opt/scripts
 
@@ -18,7 +18,7 @@ RUN echo "https://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositor
   && apk --update add --no-cache \
   curl=8.23.0-r0 \
   libcurl=8.23.0-r0 \
-  sqlite-libs=3.53.4-r0 \
+  sqlite-libs>=3.53.4-r0 \
   bind-tools openssl iputils libxml2
 
 # Provide a minimal nmap stub so python-libnmap can initialise without the real nmap binary
