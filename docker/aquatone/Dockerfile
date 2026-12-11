@@ -1,5 +1,5 @@
-# Last modified: 2026-12-08T12:38:25.872222+00:00
-FROM demisto/python3-deb:3.12.16.15586092
+# Last modified: 2026-12-11T16:42:16.770328+00:00
+FROM demisto/python3-deb:3.12.16.15755182
 
 RUN apt-get update \
 && apt-get install -y --no-install-recommends \
