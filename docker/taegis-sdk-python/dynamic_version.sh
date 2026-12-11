@@ -1,0 +1,1 @@
+pip freeze | grep taegis-sdk-python | grep -o -E '[0-9]{1,2}\.[0-9]{1,2}(\.[0-9]+)?'
