@@ -1,1 +1,1 @@
-pip freeze | grep privx-api | grep -o -E '[0-9]{1,2}\.[0-9]{1,2}(\.[0-9]+)?'
+python3 -c "import importlib.metadata; print(importlib.metadata.version('privx-api'))"
