@@ -1,6 +1,6 @@
-# Last modified: 2026-10-06T04:48:12.588104+00:00
+# Last modified: 2026-12-11T00:58:26.602125+00:00
 
-FROM demisto/m2crypto:1.0.0.13531018
+FROM demisto/m2crypto:1.0.0.15738041
 
 # Upgrade all packages to latest
 RUN apk --update --no-cache upgrade
