@@ -6,25 +6,22 @@ name = "pypi"
 [packages]
 websocket-client = "*"
 websockets = "*"
-oauthlib = ">=4.0.1"
+oauthlib = "*"
 requests-oauthlib = "*"
 pandas = "*"
 pywinrm = "*"
 # For pysnmp and snap7 both to work we need this specific version.
-pyasn1 = ">=0.6.5"
+pyasn1 = {version="==0.4.8"}
 pysnmp = "*"
 python-snap7 = "*"
 orionsdk = "*"
-dnspython = ">=2.9.2"
+dnspython = "*"
 pyads = "3.6.0"
 bs4 = "*"
 ping3 = "*"
 psutil = "*"
 asyncua = "*"
 cloudvision = "*"
-certifi = ">=2026.10.18"
-soupsieve = ">=4.0.0"
-msgpack = ">=1.2.3"
 
 [dev-packages]
 
