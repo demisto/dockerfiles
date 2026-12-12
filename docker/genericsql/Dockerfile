@@ -1,6 +1,6 @@
-# Last modified: 2026-12-08T12:39:04.840890+00:00
+# Last modified: 2026-12-11T16:42:41.999436+00:00
 
-FROM demisto/python3-deb:3.12.16.15586092
+FROM demisto/python3-deb:3.12.16.15755182
 
 COPY requirements.txt .
 COPY odbcinst.ini /etc/odbcinst.ini
