@@ -4,8 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-# XSUP-72883: pin cv2 to 4.x; opencv 5.x wheels bundle OpenSSL 1.1.1k that fails FIPS self-test.
-opencv-contrib-python = "==4.12.0.88"
+# XSUP-72883: FIPS self-test issue fixed in opencv-contrib-python 5.1.0.95 (opencv/opencv-python#1288); verified by verify.py.
+opencv-contrib-python = "==5.1.0.95"
 imutils = "*"
 
 [dev-packages]
