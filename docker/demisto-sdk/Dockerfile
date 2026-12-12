@@ -1,5 +1,5 @@
-# Last modified: 2026-12-08T23:51:42.068439+00:00
-FROM demisto/python3-deb:3.12.16.15586092
+# Last modified: 2026-12-11T16:42:15.103541+00:00
+FROM demisto/python3-deb:3.12.16.15755182
 
 WORKDIR /content
 

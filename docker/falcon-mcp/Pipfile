@@ -4,8 +4,14 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-mcp = "*"
+mcp = ">=1.30.0"
 falcon-mcp = "*"
+cryptography = ">=50.0.0"
+anyio = ">=4.14.2"
+certifi = ">=2026.10.18"
+pyjwt = ">=2.15.0"
+urllib3 = ">=2.8.0"
+python-multipart = ">=0.0.27"
 
 [dev-packages]
 
