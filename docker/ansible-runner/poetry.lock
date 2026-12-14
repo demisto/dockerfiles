@@ -1232,20 +1232,20 @@ isodate = ">=0.6.1"
 
 [[package]]
 name = "azure-mgmt-resource"
-version = "10.2.0"
+version = "26.0.0"
 description = "Microsoft Azure Resource Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-resource-10.2.0.zip", hash = "sha256:ddfe4c0c55f0e3fd1f66dd82c1d4a3d872ce124639b9a77fcd172daf464438a5"},
-    {file = "azure_mgmt_resource-10.2.0-py2.py3-none-any.whl", hash = "sha256:e7e72209e7b7f0e1fc5ff43caab1e95d8893f286300338bbfe9a884cb9342c17"},
+    {file = "azure_mgmt_resource-26.0.0-py3-none-any.whl", hash = "sha256:ef36559a4c0843b4272aa584efb455c686e4c3f6357421b38c82f405c01a9a9f"},
+    {file = "azure_mgmt_resource-26.0.0.tar.gz", hash = "sha256:54227c5db06d3be4dd4b77ad885b273e9eb2606d1de653c5b534066cfbb60c0c"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.6.0"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-search"
@@ -3853,4 +3853,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.12"
-content-hash = "5ae67a070921312e132d7712b5f0053dca0a06ae9816d71efa1fac21eb57e873"
+content-hash = "fa3abbfe05ea737865d188e59433b8df96cc12e834944ecb19e5978330ce8ee4"
