@@ -570,37 +570,39 @@ tests-mypy = ["mypy (>=1.11.1) ; platform_python_implementation == \"CPython\" a
 
 [[package]]
 name = "azure-cli-core"
-version = "2.0.31"
+version = "2.94.1"
 description = "Microsoft Azure Command-Line Tools Core Module"
 optional = false
-python-versions = "*"
+python-versions = ">=3.10.0"
 groups = ["main"]
 files = [
-    {file = "azure-cli-core-2.0.31.tar.gz", hash = "sha256:1884b9df309e81b47fd0d20afb25e1fb83df92ba4eeb18f9c6bb2267e17058e4"},
-    {file = "azure_cli_core-2.0.31-py2.py3-none-any.whl", hash = "sha256:485a546923c19d5c48f3bfc4fd172e45d7bf078325b5b89a47734645dfb0eb61"},
+    {file = "azure_cli_core-2.94.1-py3-none-any.whl", hash = "sha256:c8ac8b157754aa888151d528ab650a667422d9bb3d83e162e603d4db8344ed30"},
+    {file = "azure_cli_core-2.94.1.tar.gz", hash = "sha256:2d3419d9a75b45e9e3539d2a67d724230c6bc4c811c8dc789749fc253356f83c"},
 ]
 
 [package.dependencies]
-adal = ">=0.4.7"
-applicationinsights = ">=0.11.1"
-argcomplete = ">=1.8.0"
-azure-cli-nspkg = ">=2.0.0"
-colorama = ">=0.3.9"
-humanfriendly = ">=4.7"
+argcomplete = ">=3.5.2,<3.6.0"
+azure-cli-telemetry = "==1.1.0.*"
+azure-core = ">=1.39.0,<1.40.0"
+azure-mgmt-core = ">=1.2.0,<2"
+cryptography = ">=50.0.2"
+distro = {version = "*", markers = "sys_platform == \"linux\""}
+humanfriendly = ">=10.0,<11.0"
 jmespath = "*"
-knack = "0.3.2"
-msrest = ">=0.4.4"
-msrestazure = ">=0.4.25"
-paramiko = "*"
-pip = "*"
-pygments = "*"
-PyJWT = "*"
-pyopenssl = ">=16.2"
-pyyaml = "*"
-requests = "*"
-six = "*"
-tabulate = ">=0.7.7,<=0.8.2"
-wheel = "*"
+knack = ">=0.14.0,<0.15.0"
+microsoft-security-utilities-secret-masker = ">=1.0.0b4,<1.1.0"
+msal = [
+    {version = "1.39.0", markers = "sys_platform != \"win32\" and sys_platform != \"darwin\""},
+    {version = "1.39.0", extras = ["broker"], markers = "sys_platform == \"win32\" or sys_platform == \"darwin\""},
+]
+msal-extensions = "1.3.1"
+packaging = ">=20.9"
+pkginfo = ">=1.12.0"
+psutil = {version = ">=5.9", markers = "sys_platform != \"cygwin\""}
+py-deviceid = "*"
+PyJWT = ">=2.1.0"
+pyopenssl = ">=26.4.0"
+requests = {version = "*", extras = ["socks"]}
 
 [[package]]
 name = "azure-cli-nspkg"
@@ -618,6 +620,22 @@ files = [
 azure-nspkg = ">=2.0.0"
 
 [[package]]
+name = "azure-cli-telemetry"
+version = "1.1.0"
+description = "Microsoft Azure CLI Telemetry Package"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "azure-cli-telemetry-1.1.0.tar.gz", hash = "sha256:d922379cda1b48952be75fb3bd2ac5e7ceecf569492a6088bab77894c624a278"},
+    {file = "azure_cli_telemetry-1.1.0-py3-none-any.whl", hash = "sha256:2fc12608c0cf0ea6e69b392af9cab92f1249340b8caff7e9674cf91b3becb337"},
+]
+
+[package.dependencies]
+applicationinsights = ">=0.11.1,<0.12"
+portalocker = ">=1.6,<3"
+
+[[package]]
 name = "azure-common"
 version = "1.1.28"
 description = "Microsoft Azure Client Library for Python (Common)"
@@ -628,6 +646,22 @@ files = [
     {file = "azure-common-1.1.28.zip", hash = "sha256:4ac0cd3214e36b6a1b6a442686722a5d8cc449603aa833f3f0f40bda836704a3"},
     {file = "azure_common-1.1.28-py2.py3-none-any.whl", hash = "sha256:5c12d3dcf4ec20599ca6b0d3e09e86e146353d443e7fcc050c9a19c1f9df20ad"},
 ]
+
+[[package]]
+name = "azure-containerregistry"
+version = "1.2.0"
+description = "Microsoft Azure Azure Container Registry Client Library for Python"
+optional = false
+python-versions = ">=3.7"
+groups = ["main"]
+files = [
+    {file = "azure-containerregistry-1.2.0.zip", hash = "sha256:4acd32821d086553eabd5ddfecbb21fb915b5d13ef8375d15afcb2c80bdc96a3"},
+    {file = "azure_containerregistry-1.2.0-py3-none-any.whl", hash = "sha256:7ba5b84911f1b381cec290b22747a679b98ddbf536fae7923124743f5ed97e6c"},
+]
+
+[package.dependencies]
+azure-core = ">=1.24.0,<2.0.0"
+isodate = ">=0.6.0"
 
 [[package]]
 name = "azure-core"
@@ -687,106 +721,175 @@ typing-extensions = ">=4.0.0"
 
 [[package]]
 name = "azure-keyvault"
-version = "1.0.0a1"
-description = "Microsoft Azure Key Vault Client Library for Python"
+version = "4.2.0"
+description = "Microsoft Azure Key Vault Client Libraries for Python"
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "azure-keyvault-1.0.0a1.zip", hash = "sha256:382cd04c3f47619241c91c651731054360fdf7b7d47d6cc36145943b34465655"},
-    {file = "azure_keyvault-1.0.0a1-py2.py3-none-any.whl", hash = "sha256:54e1f5aca5202bdb8f48f07b68485ddb5adb44a62931b04a28132b64e2e872a6"},
+    {file = "azure-keyvault-4.2.0.zip", hash = "sha256:731add108a3e29ab4fd501a3c477256c286c34d0996b383fb6a3945462933761"},
+    {file = "azure_keyvault-4.2.0-py2.py3-none-any.whl", hash = "sha256:16b29039244cbe8b940c98a0d795626d76d2a579cb9b8c559983ad208082c0de"},
 ]
 
 [package.dependencies]
-azure-nspkg = ">=2.0.0"
-cryptography = ">=2.1.4"
-msrestazure = ">=0.4.15"
-requests = ">=2.18.4"
+azure-keyvault-certificates = ">=4.4,<5.0"
+azure-keyvault-keys = ">=4.5,<5.0"
+azure-keyvault-secrets = ">=4.4,<5.0"
+
+[[package]]
+name = "azure-keyvault-certificates"
+version = "4.12.0"
+description = "Microsoft Corporation Key Vault Certificates Client Library for Python"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "azure_keyvault_certificates-4.12.0-py3-none-any.whl", hash = "sha256:7d078154a6dac129df8724dcfd11251ff7baf98a114a5908d83dd45cb294d4d2"},
+    {file = "azure_keyvault_certificates-4.12.0.tar.gz", hash = "sha256:ec5589c28889dce360d3ff9e9ec419db0fac4e127be1580f8a4a8e87384da4ea"},
+]
+
+[package.dependencies]
+azure-core = ">=1.37.0"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
+
+[[package]]
+name = "azure-keyvault-keys"
+version = "4.12.0"
+description = "Microsoft Corporation Azure Key Vault Keys Client Library for Python"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "azure_keyvault_keys-4.12.0-py3-none-any.whl", hash = "sha256:7c09bd13895e74de82377ac68b0916954328c35937dfda0f26c45cda99670e9d"},
+    {file = "azure_keyvault_keys-4.12.0.tar.gz", hash = "sha256:23c046c4c8df6a1edfdaac6e0752aec2f883eae49e98405e8bf648e886247b0a"},
+]
+
+[package.dependencies]
+azure-core = ">=1.37.0"
+cryptography = ">=44.0.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
+
+[[package]]
+name = "azure-keyvault-secrets"
+version = "4.12.0"
+description = "Microsoft Corporation Key Vault Secrets Client Library for Python"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "azure_keyvault_secrets-4.12.0-py3-none-any.whl", hash = "sha256:ec5ff84ee0a045094e62d38e9b962769003e60fe7396d8dcf1ac4c78e7d010c6"},
+    {file = "azure_keyvault_secrets-4.12.0.tar.gz", hash = "sha256:435ea0abb5280baaad9553da7a19e73e1b581048783b852210352bfcb0316aff"},
+]
+
+[package.dependencies]
+azure-core = ">=1.37.0"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
+
+[[package]]
+name = "azure-keyvault-securitydomain"
+version = "1.0.0b1"
+description = "Microsoft Corporation Azure Keyvault Securitydomain Client Library for Python"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+files = [
+    {file = "azure_keyvault_securitydomain-1.0.0b1-py3-none-any.whl", hash = "sha256:6b97592dbf1ae8139a46a3e9e836a5889b30412f3f16da010d9ed031a8515dd6"},
+    {file = "azure_keyvault_securitydomain-1.0.0b1.tar.gz", hash = "sha256:3291a191e778a947e4b28ed01327892a93aedcf8e0a0dd674cf116cb11043776"},
+]
+
+[package.dependencies]
+azure-core = ">=1.31.0"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-apimanagement"
-version = "0.2.0"
+version = "4.0.1"
 description = "Microsoft Azure API Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-apimanagement-0.2.0.zip", hash = "sha256:790f01c0b32583706b8b8c59667c0f5a51cd70444eee76474e23a598911e1d72"},
-    {file = "azure_mgmt_apimanagement-0.2.0-py2.py3-none-any.whl", hash = "sha256:815c98f7fb6a3429caea496cb6637b58ee005e710b5f825c8e980318586cc338"},
+    {file = "azure-mgmt-apimanagement-4.0.1.tar.gz", hash = "sha256:5cf509cc02ed8bb4174e682dbb054384203696e5b3ef37f291612c266a47cc0e"},
+    {file = "azure_mgmt_apimanagement-4.0.1-py3-none-any.whl", hash = "sha256:3ed71ab763dc34413f60bcd416871563127ca8fbf14738728719854f3194c1c2"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
 
 [[package]]
 name = "azure-mgmt-authorization"
-version = "0.51.1"
+version = "4.0.0"
 description = "Microsoft Azure Authorization Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-authorization-0.51.1.zip", hash = "sha256:d2789e21c6b85591b38d5d4e9b835b6546824c14e14aaa366da0ef50a95d2478"},
-    {file = "azure_mgmt_authorization-0.51.1-py2.py3-none-any.whl", hash = "sha256:05d14674817f3b9bb5df56c0bafd6cad584783b5f4f647973ba64925e85c7296"},
+    {file = "azure-mgmt-authorization-4.0.0.zip", hash = "sha256:69b85abc09ae64fc72975bd43431170d8c7eb5d166754b98aac5f3845de57dc4"},
+    {file = "azure_mgmt_authorization-4.0.0-py3-none-any.whl", hash = "sha256:d8feeb3842e6ddf1a370963ca4f61fb6edc124e8997b807dd025bc9b2379cd1a"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+isodate = ">=0.6.1,<1.0.0"
 
 [[package]]
 name = "azure-mgmt-automation"
-version = "0.1.1"
+version = "1.1.0b4"
 description = "Microsoft Azure Automation Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-automation-0.1.1.zip", hash = "sha256:cb095da2ae1fada2f41d5f737eba0ccedb7f5e6d807e02ac5b04f631bfb92855"},
-    {file = "azure_mgmt_automation-0.1.1-py2.py3-none-any.whl", hash = "sha256:ffde4e1749c27082d34767112182f4d6d6b115fe892e3c3389970043d052d142"},
+    {file = "azure_mgmt_automation-1.1.0b4-py3-none-any.whl", hash = "sha256:bb94444440fb74d6bfcbd82fbd80c728a5d2a50d588e2e3dae920df241316c3e"},
+    {file = "azure_mgmt_automation-1.1.0b4.tar.gz", hash = "sha256:2fd509293a11f37ab7d7f097067d6e883835ff184924ab4f7a78540e3d94ea5b"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-batch"
-version = "5.0.1"
+version = "17.3.0"
 description = "Microsoft Azure Batch Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-batch-5.0.1.zip", hash = "sha256:6e375ecdd5966ee9ee45b29c90a806388c27ceacc2cbd6dd406ff311b5d7da72"},
-    {file = "azure_mgmt_batch-5.0.1-py2.py3-none-any.whl", hash = "sha256:d942e225180d07aae07a43e489ae0acbacd92651be3a019f4eb330a587028161"},
+    {file = "azure-mgmt-batch-17.3.0.tar.gz", hash = "sha256:fc94881a6acdb8a9533f371b6f7b2d3eaea1789eb955014b24a908d6dfe75991"},
+    {file = "azure_mgmt_batch-17.3.0-py3-none-any.whl", hash = "sha256:8cd70837831c2681a6fa2d0b3232bbec9df69627283c6abe1c336fd230249a12"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-azure-mgmt-nspkg = ">=2.0.0"
-msrestazure = ">=0.4.27,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+isodate = ">=0.6.1,<1.0.0"
 
 [[package]]
 name = "azure-mgmt-cdn"
-version = "3.0.0"
+version = "13.1.1"
 description = "Microsoft Azure CDN Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-cdn-3.0.0.zip", hash = "sha256:069774eb4b59b76ff9bd01708be0c8f9254ed40237b48368c3bb173f298755dd"},
-    {file = "azure_mgmt_cdn-3.0.0-py2.py3-none-any.whl", hash = "sha256:5d5fa3e3f37632e5787e73e78af37a28d7dd0206c854cc0a4d39d75b953f0c31"},
+    {file = "azure-mgmt-cdn-13.1.1.tar.gz", hash = "sha256:4663304f31b6672dec320c7ce7ba9715c2b99e7d8b684b375f0b4effda90210c"},
+    {file = "azure_mgmt_cdn-13.1.1-py3-none-any.whl", hash = "sha256:6d2fae58baa9d7f60cc0894d7c8a3e068b4bdc510c640248f35e0dc6079e6aca"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-azure-mgmt-nspkg = ">=2.0.0"
-msrestazure = ">=0.4.27,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
 
 [[package]]
 name = "azure-mgmt-compute"
@@ -807,37 +910,37 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-containerinstance"
-version = "1.4.0"
+version = "10.1.0"
 description = "Microsoft Azure Container Instance Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-containerinstance-1.4.0.zip", hash = "sha256:274a9def808407fafe123aa8e9bc1c838a48af2de56419598db7a8b8901086e3"},
-    {file = "azure_mgmt_containerinstance-1.4.0-py2.py3-none-any.whl", hash = "sha256:f1ea7d150447f0d8d670b7db13bd2f47320385526021053445d15c427cba6713"},
+    {file = "azure-mgmt-containerinstance-10.1.0.zip", hash = "sha256:78d437adb28574f448c838ed5f01f9ced378196098061deb59d9f7031704c17e"},
+    {file = "azure_mgmt_containerinstance-10.1.0-py3-none-any.whl", hash = "sha256:ee7977b7b70f2233e44ec6ce8c99027f3f7892bb3452b4bad46df340d9f98959"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+isodate = ">=0.6.1,<1.0.0"
 
 [[package]]
 name = "azure-mgmt-containerregistry"
-version = "2.8.0"
+version = "10.3.0"
 description = "Microsoft Azure Container Registry Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-containerregistry-2.8.0.zip", hash = "sha256:b24be1050d54f3158e8be7f6ad677f0c8888dddefd09fb8391ebfc73d40173a4"},
-    {file = "azure_mgmt_containerregistry-2.8.0-py2.py3-none-any.whl", hash = "sha256:7de7c542e29b441f3858447694c4e5ab933eeef74bce2dd5bdab32b6d521ecd3"},
+    {file = "azure-mgmt-containerregistry-10.3.0.tar.gz", hash = "sha256:ae21651855dfb19c42d91d6b3a965c6c611e23f8bc4bf7138835e652d2f918e3"},
+    {file = "azure_mgmt_containerregistry-10.3.0-py3-none-any.whl", hash = "sha256:851e1c57f9bc4a3589c6b21fb627c11fd6cbb57a0388b7dfccd530ba3160805f"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+isodate = ">=0.6.1,<1.0.0"
 
 [[package]]
 name = "azure-mgmt-containerservice"
@@ -890,37 +993,39 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-datafactory"
-version = "2.0.0"
+version = "9.0.0"
 description = "Microsoft Azure Data Factory Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-datafactory-2.0.0.zip", hash = "sha256:df14272a1835f743d1889f901e972ed6ec9ea9d6f8966ba2865bf10306a621cc"},
-    {file = "azure_mgmt_datafactory-2.0.0-py2.py3-none-any.whl", hash = "sha256:d0e7506ae2d8f9c59474e119a522f12fea21d0bfb5e525faed43e25a7d0f343c"},
+    {file = "azure-mgmt-datafactory-9.0.0.tar.gz", hash = "sha256:8f54cc7b6fe391255aee9e00afd1e6663879e8636ab641cff906d2bb24c34f4e"},
+    {file = "azure_mgmt_datafactory-9.0.0-py3-none-any.whl", hash = "sha256:ef00a626d2da46279c5b0749e30d36def8a2edb172b42da6f55e4f3e1b33d99d"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-azure-mgmt-core = ">=1.2.0,<2.0.0"
-msrest = ">=0.6.21"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-devtestlabs"
-version = "4.0.0"
-description = "Microsoft Azure DevTestLabs Management Client Library for Python"
+version = "10.0.0b2"
+description = "Microsoft Azure Dev Test Labs Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-devtestlabs-4.0.0.zip", hash = "sha256:59549c4c4068f26466b1097b574a8e5099fb2cd6c8be0a00395b06d3b29e278d"},
-    {file = "azure_mgmt_devtestlabs-4.0.0-py2.py3-none-any.whl", hash = "sha256:aada92d62085d4fb96b3ae843821523e40aa13b8fb1b8457a0b4d3d0ce240403"},
+    {file = "azure_mgmt_devtestlabs-10.0.0b2-py3-none-any.whl", hash = "sha256:5686fd8549c23a6b95abb01db09b35a0949c5c88fabee5ebf7d78a29c732e948"},
+    {file = "azure_mgmt_devtestlabs-10.0.0b2.tar.gz", hash = "sha256:3f0e6440e5eea953980c139a80c91a759094d87b9f794c87c7c298261452e509"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-dns"
@@ -942,54 +1047,56 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-eventhub"
-version = "2.0.0"
-description = "Microsoft Azure EventHub Management Client Library for Python"
+version = "11.1.0"
+description = "Microsoft Azure Event Hub Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-eventhub-2.0.0.zip", hash = "sha256:50668e908b005b595383ccba97c23d2811130ab7c2bc17e3c90b1a2618131079"},
-    {file = "azure_mgmt_eventhub-2.0.0-py2.py3-none-any.whl", hash = "sha256:d6d98384ef7c5c15cbff228963997eafa8fb01a0b9f1f41df479ae4e493e3c06"},
+    {file = "azure_mgmt_eventhub-11.1.0-py3-none-any.whl", hash = "sha256:1a084c2b7a3a2586acd31a196498403d2c8246daada4a7cb02dd17407fbf3421"},
+    {file = "azure_mgmt_eventhub-11.1.0.tar.gz", hash = "sha256:e3b8fe09abae67c5da884e7b6f0de44e2f827c5b8009a652b951fb2d20fcb392"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-azure-mgmt-nspkg = ">=2.0.0"
-msrestazure = ">=0.4.27,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-hdinsight"
-version = "9.0.1"
-description = "Microsoft Azure Hdinsight Management Client Library for Python"
+version = "9.1.0b1"
+description = "Microsoft Azure HDInsight Management Client Library for Python"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure_mgmt_hdinsight-9.0.1-py3-none-any.whl", hash = "sha256:4fd8b77fd84f91b682b9d4982838e6bec23c7e6f0d1e967b4a74f18a9bb680ec"},
-    {file = "azure_mgmt_hdinsight-9.0.1.tar.gz", hash = "sha256:1145559a2c3ee114246924f1a4e035db9fc008fd715d4dcfae3ad9821f99f48c"},
+    {file = "azure_mgmt_hdinsight-9.1.0b1-py3-none-any.whl", hash = "sha256:ccce98f6c5d5b511b303b05840b4582225c8361c6eeabaf728383b606f129325"},
+    {file = "azure_mgmt_hdinsight-9.1.0b1.tar.gz", hash = "sha256:aed61d69e881861ac460dcd0f450b648500d00148cf90cd76892643262c89760"},
 ]
 
 [package.dependencies]
-azure-mgmt-core = ">=1.6.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
 isodate = ">=0.6.1"
 typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-iothub"
-version = "0.7.0"
-description = "Microsoft Azure IoTHub Management Client Library for Python"
+version = "3.0.0"
+description = "Microsoft Azure IoT Hub Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-iothub-0.7.0.zip", hash = "sha256:a0055fa6ec7a8d6dc9458605878d04d229f57f248096e54bc82dbe4c16d17634"},
-    {file = "azure_mgmt_iothub-0.7.0-py2.py3-none-any.whl", hash = "sha256:a8f0be29f926a96802f734e690b51d64e7c713dc0324b12c15c7c378b9c98d95"},
+    {file = "azure-mgmt-iothub-3.0.0.tar.gz", hash = "sha256:daf21fc98c68a353ec616318c0e62be04c8d6899960be8c2cbf991673ac8b722"},
+    {file = "azure_mgmt_iothub-3.0.0-py3-none-any.whl", hash = "sha256:4ba0fbe1736eebbadfe759075bc33412f03d920b5a982614bd07b9ab07a369c7"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+isodate = ">=0.6.1,<1.0.0"
 
 [[package]]
 name = "azure-mgmt-keyvault"
@@ -1028,54 +1135,57 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-managedservices"
-version = "1.0.0"
+version = "7.0.0b2"
 description = "Microsoft Azure Managed Services Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-managedservices-1.0.0.zip", hash = "sha256:fed8399fc6773aada37c1d0496a46f59410d77c9494d0ca5967c531c3376ad19"},
-    {file = "azure_mgmt_managedservices-1.0.0-py2.py3-none-any.whl", hash = "sha256:cc05519a528ad6c1fe87c18da34c6fac62f0a097ee6e73630826fdc598bce869"},
+    {file = "azure_mgmt_managedservices-7.0.0b2-py3-none-any.whl", hash = "sha256:8b85a3ff1d26a952caaddb514a7525730030b66deae9d96348f4d3649f125c71"},
+    {file = "azure_mgmt_managedservices-7.0.0b2.tar.gz", hash = "sha256:b39ca66ef46b6d79e23e7a195e9a03141838dad4879ac655700415e39ff07675"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-managementgroups"
-version = "0.2.0"
+version = "1.1.0b2"
 description = "Microsoft Azure Management Groups Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-managementgroups-0.2.0.zip", hash = "sha256:3d5237947458dc94b4a392141174b1c1258d26611241ee104e9006d1d798f682"},
-    {file = "azure_mgmt_managementgroups-0.2.0-py2.py3-none-any.whl", hash = "sha256:8194ee6274df865eccd1ed9d385ea625aeba9b8058b9e4fdf547f5207271a775"},
+    {file = "azure_mgmt_managementgroups-1.1.0b2-py3-none-any.whl", hash = "sha256:ce7a67c54d104beee7265bea7d7aec1cd5635bd6537671476cd2f13483fa0455"},
+    {file = "azure_mgmt_managementgroups-1.1.0b2.tar.gz", hash = "sha256:dafda328b0e058af397ff503f4ad677fbb793af6c7088f6e3e005bfa537b3a12"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-marketplaceordering"
-version = "0.1.0"
+version = "1.2.0b2"
 description = "Microsoft Azure Market Place Ordering Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-marketplaceordering-0.1.0.zip", hash = "sha256:6da12425cbab0cc62f246e7266b4d67aff6bdd031ecbe50c7542c2f2b2440ad4"},
-    {file = "azure_mgmt_marketplaceordering-0.1.0-py2.py3-none-any.whl", hash = "sha256:fb7a21f4a4a4b8d32bae600614f047a17993111374c9567ac11f241ada61d69f"},
+    {file = "azure_mgmt_marketplaceordering-1.2.0b2-py3-none-any.whl", hash = "sha256:750abf442634f6b0b706819a8bb5f7a9347ab08443369a81fbef1ebc06f1f793"},
+    {file = "azure_mgmt_marketplaceordering-1.2.0b2.tar.gz", hash = "sha256:ea3c81521db6fdd3e979f7f7b46d0e22925e552b433e9a1ac7070a93b0aeeb1e"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-azure-mgmt-nspkg = ">=2.0.0"
-msrestazure = ">=0.4.20,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-monitor"
@@ -1092,6 +1202,24 @@ files = [
 [package.dependencies]
 azure-common = ">=1.1"
 azure-mgmt-core = ">=1.5.0"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
+
+[[package]]
+name = "azure-mgmt-mysqlflexibleservers"
+version = "1.0.0b3"
+description = "Microsoft Azure Mysqlflexibleservers Management Client Library for Python"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "azure_mgmt_mysqlflexibleservers-1.0.0b3-py3-none-any.whl", hash = "sha256:8961a3d04fa694c25ac7bf161a4afd08a2e95cd5793d71e875d67528cf57f2d7"},
+    {file = "azure_mgmt_mysqlflexibleservers-1.0.0b3.tar.gz", hash = "sha256:611fd88f3db1e0a8477a1633fe94c461d17213e215170eb53c1eea9b823bd4c3"},
+]
+
+[package.dependencies]
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
 isodate = ">=0.6.1"
 typing-extensions = ">=4.6.0"
 
@@ -1114,52 +1242,72 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-notificationhubs"
-version = "7.0.0"
+version = "8.1.0b1"
 description = "Microsoft Azure Notification Hubs Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-notificationhubs-7.0.0.zip", hash = "sha256:92ffed71a2999ff5db41afd66c6ba5cfef9d467f732c7bb45b7c41db371c6e4a"},
-    {file = "azure_mgmt_notificationhubs-7.0.0-py2.py3-none-any.whl", hash = "sha256:56cf9e14f56fa1d1fda8e28dadc2f351e2ca532c31916d005f0ec35a5fa3d8f8"},
+    {file = "azure-mgmt-notificationhubs-8.1.0b1.zip", hash = "sha256:c396e97f2e9ee8a56edc640f2c4610d3f5264bdc4c86082663e4b4f0a38c0d60"},
+    {file = "azure_mgmt_notificationhubs-8.1.0b1-py3-none-any.whl", hash = "sha256:e17c01c34155a9634b42151b1ecaa0d7a9271d2ed091e4c5c55e68fdba6e17be"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-azure-mgmt-core = ">=1.2.0,<2.0.0"
-msrest = ">=0.5.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+msrest = ">=0.7.1"
 
 [[package]]
 name = "azure-mgmt-nspkg"
-version = "2.0.0"
+version = "3.0.2"
 description = "Microsoft Azure Resource Management Namespace Package [Internal]"
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-nspkg-2.0.0.zip", hash = "sha256:e36488d4f5d7d668ef5cc3e6e86f081448fd60c9bf4e051d06ff7cfc5a653e6f"},
-    {file = "azure_mgmt_nspkg-2.0.0-py2.py3-none-any.whl", hash = "sha256:0bd439a8e9529387246c3e335920d6474fb67e12f963e4a40bec54933b347220"},
+    {file = "azure-mgmt-nspkg-3.0.2.zip", hash = "sha256:8b2287f671529505b296005e6de9150b074344c2c7d1c805b3f053d081d58c52"},
+    {file = "azure_mgmt_nspkg-3.0.2-py2-none-any.whl", hash = "sha256:1c6f5134de78c8907e8b73a8ceaaf1f336a24193a543039994fe002bb5f7f39f"},
+    {file = "azure_mgmt_nspkg-3.0.2-py3-none-any.whl", hash = "sha256:d638ea5fda3ed323db943feb29acaa200f5d8ff092078bf8d29d4a2f8ed16999"},
 ]
 
 [package.dependencies]
-azure-nspkg = ">=2.0.0"
+azure-nspkg = ">=3.0.0"
+
+[[package]]
+name = "azure-mgmt-postgresqlflexibleservers"
+version = "1.1.0"
+description = "Microsoft Azure Postgresqlflexibleservers Management Client Library for Python"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "azure_mgmt_postgresqlflexibleservers-1.1.0-py3-none-any.whl", hash = "sha256:87ddb5a5e6d12c45769485d234cfe0322140e3a0a7636d0e61fb00ac544b5d20"},
+    {file = "azure_mgmt_postgresqlflexibleservers-1.1.0.tar.gz", hash = "sha256:9ede9d8ba63e9d2879cb74adc903c649af3bc5460a02787287b0cd18d754af14"},
+]
+
+[package.dependencies]
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-privatedns"
-version = "0.1.0"
+version = "1.2.0"
 description = "Microsoft Azure DNS Private Zones Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-privatedns-0.1.0.zip", hash = "sha256:d29cfd8cec806e06673d9382d3f5766fc65d9a9de75b424705094a34a7db8d23"},
-    {file = "azure_mgmt_privatedns-0.1.0-py2.py3-none-any.whl", hash = "sha256:aeea39403333b280ceb7086cda6ea98ba78472735c1a14388e16d22ea87974c7"},
+    {file = "azure_mgmt_privatedns-1.2.0-py3-none-any.whl", hash = "sha256:1bf9d978de4d74fc683d9af42f8135dcd565075f851c7227197924dd72b0b539"},
+    {file = "azure_mgmt_privatedns-1.2.0.tar.gz", hash = "sha256:34231872f01b94f6195d8ee5428e17469252ed04ea0828d52325ebe7bf0a120b"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-rdbms"
@@ -1232,20 +1380,56 @@ isodate = ">=0.6.1"
 
 [[package]]
 name = "azure-mgmt-resource"
-version = "10.2.0"
+version = "23.2.0"
 description = "Microsoft Azure Resource Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-resource-10.2.0.zip", hash = "sha256:ddfe4c0c55f0e3fd1f66dd82c1d4a3d872ce124639b9a77fcd172daf464438a5"},
-    {file = "azure_mgmt_resource-10.2.0-py2.py3-none-any.whl", hash = "sha256:e7e72209e7b7f0e1fc5ff43caab1e95d8893f286300338bbfe9a884cb9342c17"},
+    {file = "azure_mgmt_resource-23.2.0-py3-none-any.whl", hash = "sha256:7af2bca928ecd58e57ea7f7731d245f45e9d927036d82f1d30b96baa0c26b569"},
+    {file = "azure_mgmt_resource-23.2.0.tar.gz", hash = "sha256:747b750df7af23ab30e53d3f36247ab0c16de1e267d666b1a5077c39a4292529"},
+]
+
+[package.dependencies]
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
+
+[[package]]
+name = "azure-mgmt-resourcegraph"
+version = "8.1.0b3"
+description = "Microsoft Azure Resource Graph Client Library for Python"
+optional = false
+python-versions = ">=3.7"
+groups = ["main"]
+files = [
+    {file = "azure-mgmt-resourcegraph-8.1.0b3.zip", hash = "sha256:65374f7c78565980229ae552ae2e002d2311a59de06b82fc8ec01067d42feaf5"},
+    {file = "azure_mgmt_resourcegraph-8.1.0b3-py3-none-any.whl", hash = "sha256:4af130997b4adeb2fcad4807323d6acba9a2e3dc059c5e4fcbb6352f0f9ea6d3"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+msrest = ">=0.7.1"
+
+[[package]]
+name = "azure-mgmt-resourcehealth"
+version = "1.0.0b6"
+description = "Microsoft Azure Resource Health Management Client Library for Python"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "azure_mgmt_resourcehealth-1.0.0b6-py3-none-any.whl", hash = "sha256:abc702274222e6abfdc08a4cc93142362feb3e8d7efe44d95f9fcbc20090b54f"},
+    {file = "azure_mgmt_resourcehealth-1.0.0b6.tar.gz", hash = "sha256:02919de1c8f9926008ded3bf87d441c3a1cd868ae745da5431c403d353e0ae6e"},
+]
+
+[package.dependencies]
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-search"
@@ -1285,20 +1469,21 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-sql"
-version = "3.0.1"
+version = "4.0.0b19"
 description = "Microsoft Azure SQL Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-sql-3.0.1.zip", hash = "sha256:129042cc011225e27aee6ef2697d585fa5722e5d1aeb0038af6ad2451a285457"},
-    {file = "azure_mgmt_sql-3.0.1-py2.py3-none-any.whl", hash = "sha256:1d1dd940d4d41be4ee319aad626341251572a5bf4a2addec71779432d9a1381f"},
+    {file = "azure_mgmt_sql-4.0.0b19-py3-none-any.whl", hash = "sha256:92581ee70e4ee3696cbe0bb7d8c7a20e6b7dacc4aad619f725c094055ad68194"},
+    {file = "azure_mgmt_sql-4.0.0b19.tar.gz", hash = "sha256:d39358c0bb9f546fe148684bb092061dd6b452b993811f74227ecff201782237"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-azure-mgmt-core = ">=1.2.0,<2.0.0"
-msrest = ">=0.6.21"
+azure-common = ">=1.1"
+azure-mgmt-core = ">=1.3.2"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-storage"
@@ -1320,20 +1505,20 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-trafficmanager"
-version = "0.51.0"
-description = "Microsoft Azure Traffic Manager Client Library for Python"
+version = "1.1.0"
+description = "Microsoft Azure Traffic Manager Management Client Library for Python"
 optional = false
-python-versions = "*"
+python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-trafficmanager-0.51.0.zip", hash = "sha256:fc8ae77022cfe52fda4379a2f31e0b857574d536e41291a7b569b5c0f4104186"},
-    {file = "azure_mgmt_trafficmanager-0.51.0-py2.py3-none-any.whl", hash = "sha256:672f909459e70d41eb8d7bc619839cd60eb2cea2fd20dc7924b7e9670ea8aedf"},
+    {file = "azure-mgmt-trafficmanager-1.1.0.zip", hash = "sha256:35bf1902bf1589d626e35971e5aaa009e884094672b479b798cd1bb8d4f2fdf9"},
+    {file = "azure_mgmt_trafficmanager-1.1.0-py3-none-any.whl", hash = "sha256:911142974694bd16cfac2848e005af8e569096238fd3ad67efc91aafdc6f3858"},
 ]
 
 [package.dependencies]
 azure-common = ">=1.1,<2.0"
-msrest = ">=0.5.0"
-msrestazure = ">=0.4.32,<2.0.0"
+azure-mgmt-core = ">=1.3.2,<2.0.0"
+isodate = ">=0.6.1,<1.0.0"
 
 [[package]]
 name = "azure-mgmt-web"
@@ -1354,14 +1539,15 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-nspkg"
-version = "2.0.0"
+version = "3.0.2"
 description = "Microsoft Azure Namespace Package [Internal]"
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "azure-nspkg-2.0.0.zip", hash = "sha256:fe19ee5d8c66ee8ef62557fc7310f59cffb7230f0a94701eef79f6e3191fdc7b"},
-    {file = "azure_nspkg-2.0.0-py2.py3-none-any.whl", hash = "sha256:4bd758e649f57cc188db4f3c64becaca16195e057e4362b6caad56fe1e7934e9"},
+    {file = "azure-nspkg-3.0.2.zip", hash = "sha256:e7d3cea6af63e667d87ba1ca4f8cd7cb4dfca678e4c55fc1cedb320760e39dd0"},
+    {file = "azure_nspkg-3.0.2-py2-none-any.whl", hash = "sha256:1d0bbb2157cf57b1bef6c8c8e5b41133957364456c43b0a43599890023cca0a8"},
+    {file = "azure_nspkg-3.0.2-py3-none-any.whl", hash = "sha256:31a060caca00ed1ebd369fc7fe01a56768c927e404ebc92268f4d9d636435e28"},
 ]
 
 [[package]]
@@ -1660,18 +1846,6 @@ files = [
 ]
 
 [[package]]
-name = "colorama"
-version = "0.4.6"
-description = "Cross-platform colored terminal text."
-optional = false
-python-versions = "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
-groups = ["main"]
-files = [
-    {file = "colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"},
-    {file = "colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"},
-]
-
-[[package]]
 name = "crcmod"
 version = "1.7"
 description = "CRC Generator"
@@ -1684,58 +1858,71 @@ files = [
 
 [[package]]
 name = "cryptography"
-version = "50.0.1"
+version = "50.0.2"
 description = "cryptography is a package which provides cryptographic recipes and primitives to Python developers."
 optional = false
 python-versions = "!=3.9.0,!=3.9.1,>=3.9"
 groups = ["main"]
 files = [
-    {file = "cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:b8f852c65863251b9e3a1b8c150ce21e59b522dbb6a7d4bc80e680d38388e986"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:53e279950892dc102c6b4e52af03ae5ea92fac572a1ddab78ca73a997f62b69f"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ff838d62ec1bfce4f9ba7fa16f4a7b554cd8d0c299e6be37502161a660c84eef"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:e74591e283fe6eb956416c929eb58262a719fe0311fd9054c62c3350ed8760d8"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_28_ppc64le.whl", hash = "sha256:5fe002589592ed749ce77fe0695fcbd3500dd61d7d6db5858a7544c612fa8e45"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:51593d180cf6d179bde5c5d065bed81386b1f381656ae7d042b7ffc87a9895ad"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_31_armv7l.whl", hash = "sha256:359e62deae718bce96170e223fdcb6357e4fbd3bb7a3a75f4430763532560e49"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:e2ca8fd1b6b4b82a1c4cb02841d0837e3c12336c2e24b520ab8ab3b969733d8f"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_34_ppc64le.whl", hash = "sha256:76de83fbd91ac49c0feaaa983d0748fd7a53176afac5fb3bf7478d244f0eb527"},
-    {file = "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a"},
-    {file = "cryptography-50.0.1-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:be224a65493ec5b74a158ff22a5522ce4a5ca1e543c647a3a4730d4a09e5f959"},
-    {file = "cryptography-50.0.1-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:9ebcdd5519be9b652a46f507817a74591774fc3d6923ac364e4dfa64e36b291b"},
-    {file = "cryptography-50.0.1-cp311-abi3-win_amd64.whl", hash = "sha256:aed8db4f6d71c51efb89530e12d9464e7bf2923d46c3205dc794a2a93f8c0648"},
-    {file = "cryptography-50.0.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:30a125032e5642a21ff816e021152bd4e7e94f03eff3f4b7fca41cd22bc3110f"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:a0b1a59e3a089064a0ec309e9428c8e3ae4e161419d20ac33600767e83fc658a"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8921d58f426793c5f1b47f0b59575780de9a095214958d0eb37d909593db8367"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:a8f40ea47330e71b594a7e246898f93177c259490c63183dbaf9e571d71ed9a5"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_28_ppc64le.whl", hash = "sha256:a255449073358275b64b67d3f595f268bbef70e72b6edb65e0c70c735bf739c9"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:8df2de9102026855887e4587084f6eabd80ed0f345b8ad8a7ac27ab9bf4723e0"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_31_armv7l.whl", hash = "sha256:ac02b07824d4d1001bd4367599f839c19cb171924c796e52c23508ac14c2c0cc"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_34_aarch64.whl", hash = "sha256:cbf74a81765ee67413503ca6e26dcc4f6f5a519822436cc0a1b97aab6c1b8a17"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_34_ppc64le.whl", hash = "sha256:16c5ecd954b3330ebfb6605eca4fd952da8bef376551d5cc264534e3770a9ee6"},
-    {file = "cryptography-50.0.1-cp314-cp314t-manylinux_2_34_x86_64.whl", hash = "sha256:79bf008d1f9af6071c797ad133e39915dfee7614f18f18f4db9072eb715064a3"},
-    {file = "cryptography-50.0.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:330fbb252391c596f1ae42c5754449dc924e6ad012dca8efe0d703f9f2d12ec6"},
-    {file = "cryptography-50.0.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:42be3bb70596b3abe4ac097b75be223e8b3ab614a0e5de068e3dcc54d71d6149"},
-    {file = "cryptography-50.0.1-cp314-cp314t-win_amd64.whl", hash = "sha256:f74455bb086a85d5e81246412602aaa97ed095e504cd40dd261ef50be42205bf"},
-    {file = "cryptography-50.0.1-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:ca83d00d9e69cd5eb63f2e69c3a5a59e0cecae5ae14c6ae0b35830fe3b37bad0"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:05ba322c4da95b262a212c345af888ef2c37c88c0509756ea00a0e6d68850f23"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e22dfed744bd4002e909464cb23d2f0b05c6f3113a79ef2e9864a53db737c733"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:4c4188f7c0cf655be5c06342b817ed0f9595b69ffa2b12026e5353eed29dea88"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_28_ppc64le.whl", hash = "sha256:2ebbfb0f1fed745e91796e3e1080a1440423fdae8ece1b995a1d80883a409054"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:407fe2b6db00939c05c0e945e9914238f2f0a430974839429dafc82b1ee6bee5"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_31_armv7l.whl", hash = "sha256:2b34d76a652ea2b6faf777c35df230c5637842cd904e04f16230c3f9f03e4361"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:01f41478cf33fc605a6a089cd56d28b45c6c0b45a1928b61797f2621a04bac71"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_34_ppc64le.whl", hash = "sha256:fc3ed7ebd2a8c96f5b166de0ab9b624996bef3b07bbeb19364dfb78222c22c80"},
-    {file = "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:9dde0a357190eb3b1da1bb9ab750e9c85cba82ca5977aa0836cbb94e92611239"},
-    {file = "cryptography-50.0.1-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:fd3718b960d0b5dd213cdf03f3bcb7000e69dda0de8b956061947ff6bcff5558"},
-    {file = "cryptography-50.0.1-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:2a93d05e34d5f67fba6f891fe85d929999baa7195e853923ea6d7576c9e68c5e"},
-    {file = "cryptography-50.0.1-cp39-abi3-win_amd64.whl", hash = "sha256:55d16b1ef3ee0958d893a977b19777887e546c9954ea81b200c3301a864013f2"},
-    {file = "cryptography-50.0.1-pp311-pypy311_pp73-macosx_11_0_arm64.whl", hash = "sha256:9cb3cb952cf5a8abd50c782a98a89d71699715e802fe349704b47f2425b42a94"},
-    {file = "cryptography-50.0.1-pp311-pypy311_pp73-manylinux_2_28_aarch64.whl", hash = "sha256:5fe939deeb161024a6be98229c953b6591fef1f41214497a78fe793a244c017f"},
-    {file = "cryptography-50.0.1-pp311-pypy311_pp73-manylinux_2_28_x86_64.whl", hash = "sha256:fb4b9672d389c738b175c4166e78310f8a70358886aacd9173ee03a85ffdc671"},
-    {file = "cryptography-50.0.1-pp311-pypy311_pp73-manylinux_2_34_aarch64.whl", hash = "sha256:d63ae8f6481fec907ac0f588eee8a90aefde112c633131fe540e5711ddbb5a4e"},
-    {file = "cryptography-50.0.1-pp311-pypy311_pp73-manylinux_2_34_x86_64.whl", hash = "sha256:804728ce710890870f3aaa344b2e161172d258d768ac139d02cfd9092d0d94e6"},
-    {file = "cryptography-50.0.1-pp311-pypy311_pp73-win_amd64.whl", hash = "sha256:693c99b49bd37d0d096e4334c10232c77248c415b98d35236094cdf96d57258b"},
-    {file = "cryptography-50.0.1.tar.gz", hash = "sha256:5dd9bda1c12b4162f6ff568eeb5e0ff956c28d14406e875cfe8a63a2d414ff20"},
+    {file = "cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:79def8d059362e7831389ed3be0ecdf58a89386e1271e35dd9f5af84e81bffd0"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:f9f6143a8c75945eb960d9eb98905a441394abfa24afaae239d514ffb2586480"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_28_ppc64le.whl", hash = "sha256:a582ab2ae1d34f67112cadc86702774c9ea4374df6bca6afe672817203c99134"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:4061c0079120205fb760c58acab6443e217307dcf05e3702cf970e0689972856"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_31_armv7l.whl", hash = "sha256:ac9ed99d81760c62fe89d5f0815cdfa1ba9a35141cf30f1c2d044f04b4803d2e"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:87e9ce85beb6b328ba370cc6e6aea483c92617b4c95b1d33a49297eb662bfb04"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_34_ppc64le.whl", hash = "sha256:f265528741e048bce55c3463ed721fb0aa45a5888d8add8cfeccb3035451bbdc"},
+    {file = "cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079"},
+    {file = "cryptography-50.0.2-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:25784ce8b9621c90c643efb9e1e2162ab3b0224cae446ad5e70e7fcb1ce18b51"},
+    {file = "cryptography-50.0.2-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:85d0d9a31b9098e98534226d5686b47264b95e62ce459dc2e62fdfc809f9fe93"},
+    {file = "cryptography-50.0.2-cp311-abi3-win_amd64.whl", hash = "sha256:7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c"},
+    {file = "cryptography-50.0.2-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:f785f6161f202ab04d8ca194158968798e480ca058943907972da5f12e2881e8"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0ecbc5652bdb6fc9eaf89a7d196e20941adfe812f43bc4ca05d9150496821047"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ab50ee449bf968271e820086f10a33d101dd060370abc10bcd22279be2656539"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:a9f7355e6fab51f6c369b86fb7571cffa05edee2c2121e0380a37fb9ac1cd5c1"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_28_ppc64le.whl", hash = "sha256:94e5e9f108ee10471288214d3d233fbfbb492840a8457eb85178d643ddeb32c7"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:241449bf940a5d27309bd317e6f9a2af6932113818bb2b8f5c59ddc7ef16da18"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_31_armv7l.whl", hash = "sha256:d8947001be83df1394050758ce0e745dd74fb134eef0a4b5124208dfc3a68c37"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_34_aarch64.whl", hash = "sha256:4a20ce1e5cb4284a86692fdcba7cb8754185c6b2e5c56fcef3751cf451d3cdc2"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_34_ppc64le.whl", hash = "sha256:84f964e537f916e2cc85199e5a88742e964939b575ac8598b3f9d6cc416cdaf1"},
+    {file = "cryptography-50.0.2-cp314-cp314t-manylinux_2_34_x86_64.whl", hash = "sha256:828d49b0ff5a0e3975865571c5d91dbbdd0d38d8289b249a163e9425413a5e05"},
+    {file = "cryptography-50.0.2-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:deb9fde5c60e437ee4821bc9bc39ff31b42135c27e1dc61ef0a629389c1de62e"},
+    {file = "cryptography-50.0.2-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:8c71ba2cd31fc93748c38e1b613200ff1c2665cbfd5341fe3a61cfde35a1430e"},
+    {file = "cryptography-50.0.2-cp314-cp314t-win_amd64.whl", hash = "sha256:78198641e5be9521beea5aa782bb551a58068d10e6eb04c9c680c1b69f2e7d45"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-macosx_11_0_arm64.whl", hash = "sha256:edc3342adf8f697fc5f59c887a304356f147b397809440ed64e2fa6af2f50f37"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d370b8d1dfcdf7130178137f6fbee6140774a1acc6cacefc4b42643ec11d0a3a"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f2f9bd7f90c64fe89253f0a2c05e3c4856072660429ce8831b4235bf29403a67"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_28_aarch64.whl", hash = "sha256:e275096ea1e60cc595cda2836fd4a6c725d1125108b868be17f53684d164e2cc"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_28_ppc64le.whl", hash = "sha256:b13478603dcd0a2479ff8e87e2c19a7d525734686fe3c49542472293a204212d"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl", hash = "sha256:58a0c478eeca76fe5e07993c5a0703def34a6dc6a0cda4f5564639b33112ffe7"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_31_armv7l.whl", hash = "sha256:d38cdff612d06fa6a32840d5e1b1f7a27cee4a349aa9085d94a67789d6bfd408"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl", hash = "sha256:fdd28f912fccfec1846a94e2e1e8f9b0012f557f0c46fe4f3eb0d7a87afcf90b"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_34_ppc64le.whl", hash = "sha256:cbc8738fd8526d80f35cb3a40d41f41a2e7030bb3b18b09a6778ef63d291c2fd"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl", hash = "sha256:e105ab60406787da31fccc883fc0f733af1efd78f0136a4599692c4083a73d0c"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-musllinux_1_2_aarch64.whl", hash = "sha256:6f8700550aa1474a91e5dc07049c46f98b423b5b1ddd0483e0b51362eeeaf5be"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-musllinux_1_2_x86_64.whl", hash = "sha256:c71be1cbfa5cd9a41ee452acf1eccd82b2c05950358b106ec8ceb83411d1a020"},
+    {file = "cryptography-50.0.2-cp315-abi3.abi3t-win_amd64.whl", hash = "sha256:c423ab384a46c4dff7217b2ea5ba2e11cffdeab6441acd04cf65a369caf0366c"},
+    {file = "cryptography-50.0.2-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:0ec5f09541743261e66e291b4a0cbf0fb2997aeaab6d9e9c740b9dba1b58d1c2"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:c5e67125c7dca78d199ec4e116aa93dbb83494808ecbb8211a2cb09b1bf41dbd"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ee247f5c245c9a2fe7c8e2214e295918838e44e00a45a6718451e4004219e767"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:dfe9763530994147d9af1def057a5b9658b00e8f8fe8743d144d1e0911c2e454"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_28_ppc64le.whl", hash = "sha256:58ddb5a8e3179d12f19e4ea34d2d32e9d63a4baa142c875c1eb59f41b7243acd"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:f21e8a22c8605750c7af886bab299a363721264061b4ac0a30efb73cfd58efc5"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_31_armv7l.whl", hash = "sha256:9c8402a82ea0dc4ceeab793db05f0fafa8ca139ca34fcde5df0f596103c74107"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:0ddc924c04591c2811ca024d62ecad4f7f6f08af8939c211438f48a16bd23602"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_34_ppc64le.whl", hash = "sha256:a6557e5f38e065ca9fbdaf7cfc7435ecb1d113aa81a022d1b51921ee7432e227"},
+    {file = "cryptography-50.0.2-cp39-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:1981f1db4630889b9ef7803fadef12b056f428cb6b85c27ba57b774793b6093c"},
+    {file = "cryptography-50.0.2-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:7a8701d6b584d76e909e3d305b7d126b41439876a5aaf76cddc67fc230eafa2e"},
+    {file = "cryptography-50.0.2-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:ce47f66801c20ec6c6632453bb5960fe38939e9306970b48b3a5a26de7745d94"},
+    {file = "cryptography-50.0.2-cp39-abi3-win_amd64.whl", hash = "sha256:4e81d95e5bafc2d6e34e4bed780e53e4d5b9a2f928573428aa4d35fbec1eb0de"},
+    {file = "cryptography-50.0.2-pp311-pypy311_pp73-manylinux_2_28_aarch64.whl", hash = "sha256:92e665960f25fcdc73725b9cec7a3824f279ba97a98653afe9ffac2e43668f67"},
+    {file = "cryptography-50.0.2-pp311-pypy311_pp73-manylinux_2_28_x86_64.whl", hash = "sha256:eef4c2f3423810b3070ab391f85436d2f8bbfcb286ac15cbc73190b3563b1f1a"},
+    {file = "cryptography-50.0.2-pp311-pypy311_pp73-manylinux_2_34_aarch64.whl", hash = "sha256:7c6d0330c472d96f6a6afe24d80dfdf15176c33096f0a4397ae4c60f3dd3be48"},
+    {file = "cryptography-50.0.2-pp311-pypy311_pp73-manylinux_2_34_x86_64.whl", hash = "sha256:1ba34f04897fcdaa73f74145c25f3ec146fbd56593853e88adc2e811303c5f42"},
+    {file = "cryptography-50.0.2-pp311-pypy311_pp80-macosx_11_0_arm64.whl", hash = "sha256:3dc4fd8058cea1644971207d530e1a03a184a805ffc8ebdddf0599d78a331b81"},
+    {file = "cryptography-50.0.2-pp311-pypy311_pp80-win_amd64.whl", hash = "sha256:7b75de3c8b3be1cdb1052747c929440c3eea46c1bc2cb8a6e3a48388e9b7b452"},
+    {file = "cryptography-50.0.2.tar.gz", hash = "sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5"},
 ]
 
 [package.dependencies]
@@ -1743,6 +1930,19 @@ cffi = {version = ">=2.0.0", markers = "platform_python_implementation != \"PyPy
 
 [package.extras]
 ssh = ["bcrypt (>=3.1.5)"]
+
+[[package]]
+name = "distro"
+version = "1.9.0"
+description = "Distro - an OS platform information API"
+optional = false
+python-versions = ">=3.6"
+groups = ["main"]
+markers = "sys_platform == \"linux\""
+files = [
+    {file = "distro-1.9.0-py3-none-any.whl", hash = "sha256:7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2"},
+    {file = "distro-1.9.0.tar.gz", hash = "sha256:2fa77c6fd8940f116ee1d6b94a2f90b13b5ea8d019b98bc8bafdcabcdd9bdbed"},
+]
 
 [[package]]
 name = "dnspython"
@@ -2123,23 +2323,22 @@ files = [
 
 [[package]]
 name = "knack"
-version = "0.3.2"
+version = "0.14.0"
 description = "A Command-Line Interface framework"
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "knack-0.3.2-py2.py3-none-any.whl", hash = "sha256:736595001d882a94af539ed8c8fa541faad8e01df099214817ec20d1ad682603"},
-    {file = "knack-0.3.2.tar.gz", hash = "sha256:aaf825bf9929edffc7a6f067fde44873666d3cd6e43d9557b060d8c9c3f2af5c"},
+    {file = "knack-0.14.0-py3-none-any.whl", hash = "sha256:0a54976bbc595a8fd90c412b661200bd4fc53b929e92dd610deaea494226526f"},
+    {file = "knack-0.14.0.tar.gz", hash = "sha256:2ddd32fd6343ec9b6ed0da729b212362d0e6b1208c0162633c90cb6f94a05877"},
 ]
 
 [package.dependencies]
 argcomplete = "*"
-colorama = "*"
 jmespath = "*"
+packaging = "*"
 pygments = "*"
 pyyaml = "*"
-six = "*"
 tabulate = "*"
 
 [[package]]
@@ -2370,24 +2569,37 @@ files = [
 microsoft-kiota-abstractions = ">=1.11.1,<2.0.0"
 
 [[package]]
+name = "microsoft-security-utilities-secret-masker"
+version = "1.0.0b4"
+description = "A tool for detecting and masking secrets"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "microsoft_security_utilities_secret_masker-1.0.0b4-py3-none-any.whl", hash = "sha256:0429fcaad10fc8ae3f940ab84fd2926e4f50ede134162144123b35937be831a8"},
+    {file = "microsoft_security_utilities_secret_masker-1.0.0b4.tar.gz", hash = "sha256:a30bd361ac18c8b52f6844076bc26465335949ea9c7a004d95f5196ec6fdef3e"},
+]
+
+[[package]]
 name = "msal"
-version = "1.38.0"
+version = "1.39.0"
 description = "The Microsoft Authentication Library (MSAL) for Python library enables your app to access the Microsoft Cloud by supporting authentication of users with Microsoft Azure Active Directory accounts (AAD) and Microsoft Accounts (MSA) using industry standard OAuth2 and OpenID Connect."
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "msal-1.38.0-py3-none-any.whl", hash = "sha256:765b9b98b6aa380ee8b8f1c75636e08863edaf0a953498955bd668650dde5d49"},
-    {file = "msal-1.38.0.tar.gz", hash = "sha256:4f10ff1257bacfd1781f22e85bd2b8d43ad1b490f3b6aafd7906671cadedd464"},
+    {file = "msal-1.39.0-py3-none-any.whl", hash = "sha256:2d2577886906cd7293850dffa2da29119966c213bfc6ec0cecf8bf7621e1ca77"},
+    {file = "msal-1.39.0.tar.gz", hash = "sha256:6ab7de335e6d7f5717e2c7e1dbf86e4dda2f6acf3c56773b78dc53ebc6395b5f"},
 ]
 
 [package.dependencies]
 cryptography = ">=2.5,<51"
 PyJWT = {version = ">=1.0.0,<3", extras = ["crypto"]}
+pymsalruntime = {version = ">=0.20,<0.21", optional = true, markers = "python_version >= \"3.9\" and (platform_system == \"Windows\" or platform_system == \"Darwin\" or platform_system == \"Linux\") and extra == \"broker\""}
 requests = ">=2.0.0,<3"
 
 [package.extras]
-broker = ["pymsalruntime (>=0.20,<0.21) ; python_version >= \"3.9\" and platform_system == \"Darwin\"", "pymsalruntime (>=0.20,<0.21) ; python_version >= \"3.9\" and platform_system == \"Linux\"", "pymsalruntime (>=0.20,<0.21) ; python_version >= \"3.9\" and platform_system == \"Windows\""]
+broker = ["pymsalruntime (>=0.20,<0.21) ; python_version >= \"3.9\" and (platform_system == \"Windows\" or platform_system == \"Darwin\" or platform_system == \"Linux\")", "pymsalruntime (>=0.20,<0.21) ; python_version >= \"3.9\" and platform_system == \"Darwin\"", "pymsalruntime (>=0.20,<0.21) ; python_version >= \"3.9\" and platform_system == \"Linux\""]
 
 [[package]]
 name = "msal-extensions"
@@ -2754,16 +2966,36 @@ files = [
 ptyprocess = ">=0.5"
 
 [[package]]
-name = "pip"
-version = "26.2.1"
-description = "The PyPA recommended tool for installing Python packages."
+name = "pkginfo"
+version = "2.0"
+description = "Query metadata from sdists / bdists / installed packages"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pip-26.2.1-py3-none-any.whl", hash = "sha256:71138adf1f4ca900cdb7d289c21b7494329f2332b6d85f0e1c42108c0384ed3e"},
-    {file = "pip-26.2.1.tar.gz", hash = "sha256:f6ad667e89a1fe78046c8f13232b247200f5258d7828f3f7883d660878e0813f"},
+    {file = "pkginfo-2.0-py3-none-any.whl", hash = "sha256:98c7aaa804dfe017b0de65d4b41a2f4649a656f43d3c21525b13e8075716fa1b"},
+    {file = "pkginfo-2.0.tar.gz", hash = "sha256:f7b4f267881785582c923631a0fa7e275b0d390a5cbab54aa4ec0ecc7eddb375"},
 ]
+
+[[package]]
+name = "portalocker"
+version = "2.10.1"
+description = "Wraps the portalocker recipe for easy usage"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "portalocker-2.10.1-py3-none-any.whl", hash = "sha256:53a5984ebc86a025552264b459b46a2086e269b21823cb572f8f28ee759e45bf"},
+    {file = "portalocker-2.10.1.tar.gz", hash = "sha256:ef1bf844e878ab08aee7e40184156e1151f228f103aa5c6bd0724cc330960f8f"},
+]
+
+[package.dependencies]
+pywin32 = {version = ">=226", markers = "platform_system == \"Windows\""}
+
+[package.extras]
+docs = ["sphinx (>=1.7.1)"]
+redis = ["redis"]
+tests = ["pytest (>=5.4.1)", "pytest-cov (>=2.8.1)", "pytest-mypy (>=0.8.0)", "pytest-timeout (>=2.1.0)", "redis", "sphinx (>=6.0.0)", "types-redis"]
 
 [[package]]
 name = "propcache"
@@ -2916,6 +3148,18 @@ groups = ["main"]
 files = [
     {file = "ptyprocess-0.7.0-py2.py3-none-any.whl", hash = "sha256:4b41f3967fce3af57cc7e94b888626c18bf37a083e3651ca8feeb66d492fef35"},
     {file = "ptyprocess-0.7.0.tar.gz", hash = "sha256:5c5d0a3b48ceee0b48485e0c26037c0acd7d29765ca3fbb5cb3831d347423220"},
+]
+
+[[package]]
+name = "py-deviceid"
+version = "0.1.1"
+description = "A simple library to get or create a unique device id for a device in Python."
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "py_deviceid-0.1.1-py3-none-any.whl", hash = "sha256:c0e32815e87a08087a0811c18f4402ee88b28a321f997753d75ecdaab570321b"},
+    {file = "py_deviceid-0.1.1.tar.gz", hash = "sha256:c3e7577ada23666e7f39e69370dfdaa76fe9de79c02635376d6aa0229bfa30e3"},
 ]
 
 [[package]]
@@ -3179,6 +3423,52 @@ cryptography = {version = ">=3.4.0", optional = true, markers = "extra == \"cryp
 crypto = ["cryptography (>=3.4.0)"]
 
 [[package]]
+name = "pymsalruntime"
+version = "0.20.8"
+description = "The MSALRuntime Python Interop Package"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "(platform_system == \"Windows\" or platform_system == \"Darwin\" or platform_system == \"Linux\") and (sys_platform == \"win32\" or sys_platform == \"darwin\")"
+files = [
+    {file = "pymsalruntime-0.20.8-cp311-cp311-macosx_12_0_arm64.whl", hash = "sha256:5ae62312a4b86fa2214a3a04d981cc56253921eda44f5d6102697097db23d05b"},
+    {file = "pymsalruntime-0.20.8-cp311-cp311-macosx_12_0_x86_64.whl", hash = "sha256:e754a59f78d7ec948be25c7644364eb9df6f2a0a387eba8334c942a8e35cd838"},
+    {file = "pymsalruntime-0.20.8-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:42f8c07545e36863775302f7f6ad12a8a56d4d2899372ca9762d523f8abea928"},
+    {file = "pymsalruntime-0.20.8-cp311-cp311-manylinux_2_35_x86_64.whl", hash = "sha256:fb5c9a60daf9689ed6afa44f997c766e51809108c47b3d384f1ba1c3d4311caf"},
+    {file = "pymsalruntime-0.20.8-cp311-cp311-win32.whl", hash = "sha256:53899a872dc97a1aacd0c4e0a261ff0aa8365008a73be3456c2c8946bfaff264"},
+    {file = "pymsalruntime-0.20.8-cp311-cp311-win_amd64.whl", hash = "sha256:3e8e1c71f60ffd0da3cc854a7c03d89f9b8906883196271983b3cd4735c85852"},
+    {file = "pymsalruntime-0.20.8-cp311-cp311-win_arm64.whl", hash = "sha256:b56cb7f521a459063f22f699fa86e2d858388fcadc39f5469094e8daa172ef0a"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:9aef2b10e954d2fb07feab5aa04504574763c92b093f01874cddc27418f7457d"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-macosx_12_0_x86_64.whl", hash = "sha256:a38505cf4f7cd5f72fd3cdae34969b8ccdfeb65bed9d8bce2586afa97290f530"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:f2fed39f202176222e1f930320b8ac860e37ef1dc7b92d4f95186cb52448c496"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-manylinux_2_35_x86_64.whl", hash = "sha256:7a28f18d4463db60fe97a8f3c9828cbe4a65d3e14ee6e12b785820dd0d83b60b"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-win32.whl", hash = "sha256:b07db18df5bb57b7a9b7d626e5593654faa579fdf8d908327ad75fce784d7afe"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-win_amd64.whl", hash = "sha256:c800c21e41c0d19c50e979ca3c0bd9548953dfeedaf8d6a2db6f22fdd8ffee2a"},
+    {file = "pymsalruntime-0.20.8-cp312-cp312-win_arm64.whl", hash = "sha256:f80b724ee0ed19b503c17a058cb0a9f18b7ff872ff16ceffa9277420a506a2e5"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:98bd41e23ae5789e7c271f2272cd365227e7f04084eb020381a09d247ec3c3cc"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-macosx_12_0_x86_64.whl", hash = "sha256:43a129e7f1c8fa39bbd7c5f71e3db376e67dd06b72bac977ccf9cd5172168b90"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:0fcd622ffe7a8414c63153c2cd0463951cfc493c53f8d7a522614fe38dd3dd9e"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-manylinux_2_35_x86_64.whl", hash = "sha256:d0c5e695d0d60416cc0df0a00ea845cb162e282e050a3fa96e234439f1863c78"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-win32.whl", hash = "sha256:c924cbff8b80b104f9cfd0bbead4aa75a00ecf505e34be4ec3af4c49e917ccca"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-win_amd64.whl", hash = "sha256:132f05a1725b1a79825e0c89d2919c1ea0ee9a337b200738a543f65e24b41568"},
+    {file = "pymsalruntime-0.20.8-cp313-cp313-win_arm64.whl", hash = "sha256:4207de309f059e458d53a22f3abf0aaad6bcd02bb2153d43e75fc2b724c0ed4c"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-macosx_12_0_arm64.whl", hash = "sha256:9dbf97415ecc12dac739a8e88ebe2ed0ef82ba845664ddc2e5c627783caa3544"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-macosx_12_0_x86_64.whl", hash = "sha256:efc0177b6d4901057aa71dd745bf017418702da3c1bd57c0877de677f9e16e32"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:0b3f24b6eb91b73e79b50e0d1fc1a59c8a973b81d235cb89d1ad7624bd3b9e2b"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-manylinux_2_35_x86_64.whl", hash = "sha256:01bbc31fb345aef79c9c41a4a3123734f0581d6a586a4149719adb2f96437c4d"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-win32.whl", hash = "sha256:48e917ec6e54fd8bcb0e0d5d829272dafc988a8f482c96e6106ffb94bae84ed7"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-win_amd64.whl", hash = "sha256:4de5fefe21453fc2f0fbd529437aa57829832fa6850e46a839a6aeab5449f9b9"},
+    {file = "pymsalruntime-0.20.8-cp314-cp314-win_arm64.whl", hash = "sha256:bd3386f0f6edfcf908ad9c1ed180236c9e242f1341841b263a7c7caa544c5696"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-macosx_12_0_arm64.whl", hash = "sha256:bc5fbf6fde41dd73d13166f3226e087cc50ca6326c223e8c531c26027adcb152"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-macosx_12_0_x86_64.whl", hash = "sha256:3fa3a0b4fe5380b3a2270775734c48a5e9312db3ae2b0efba7611c9773805931"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:2a4fc0b193c19f4e7847d2f5269025ab6bca5232ddfe69651fd59c437dca8a54"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-manylinux_2_35_x86_64.whl", hash = "sha256:cf06bcc05f626734b6cc67d3fa5c2ef40b1c20a2a058fc34743c2445127b1628"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-win32.whl", hash = "sha256:a96b35cae51ef2c49967382b85162eea9d4f870ae9fbce84078bb11f9132d10f"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-win_amd64.whl", hash = "sha256:482897ce926a4daff75bddda7ed3ce032486e3f8138cd83f5dabbdb8c551d6e5"},
+    {file = "pymsalruntime-0.20.8-cp315-cp315-win_arm64.whl", hash = "sha256:7b875b906c9c76cd14b08bfbdcfa0338f85fe539d9bb8adb21a95b050265dd22"},
+]
+
+[[package]]
 name = "pynacl"
 version = "1.5.0"
 description = "Python binding to the Networking and Cryptography (NaCl) library"
@@ -3240,6 +3530,19 @@ files = [
 
 [package.extras]
 dev = ["build", "flake8", "mypy", "pytest", "twine"]
+
+[[package]]
+name = "pysocks"
+version = "1.7.1"
+description = "A Python SOCKS client module. See https://github.com/Anorov/PySocks for more information."
+optional = false
+python-versions = ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*"
+groups = ["main"]
+files = [
+    {file = "PySocks-1.7.1-py27-none-any.whl", hash = "sha256:08e69f092cc6dbe92a0fdd16eeb9b9ffbc13cadfe5ca4c7bd92ffb078b293299"},
+    {file = "PySocks-1.7.1-py3-none-any.whl", hash = "sha256:2725bd0a9925919b9b51739eea5f9e2bae91e83288108a9ad338b2e3a4435ee5"},
+    {file = "PySocks-1.7.1.tar.gz", hash = "sha256:3f8804571ebe159c380ac6de37643bb4685970655d3bba243530d6558b799aa0"},
+]
 
 [[package]]
 name = "pyspnego"
@@ -3323,6 +3626,38 @@ files = [
 
 [package.extras]
 sso = ["lxml", "pyOpenSSL (<24.3.0)"]
+
+[[package]]
+name = "pywin32"
+version = "312"
+description = "Python for Windows Extensions"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "platform_system == \"Windows\""
+files = [
+    {file = "pywin32-312-cp310-cp310-win32.whl", hash = "sha256:772235332b5d1024c696f11cea1ae4be7930f0a8b894bb43db14e3f435f1ff7e"},
+    {file = "pywin32-312-cp310-cp310-win_amd64.whl", hash = "sha256:5dbc35d2b5320dc07f25fa31269cfb767471002b17de5eb067d03da68c7cb2db"},
+    {file = "pywin32-312-cp310-cp310-win_arm64.whl", hash = "sha256:3020656e34f1cf7faeb7bccd2b84653a607c6ff0c55ada85e6487d61716deabd"},
+    {file = "pywin32-312-cp311-cp311-win32.whl", hash = "sha256:17948aeadbdb091f0ced6ef0841620794e68327b94ee415571c1203594b7215c"},
+    {file = "pywin32-312-cp311-cp311-win_amd64.whl", hash = "sha256:d11417d84412f859b722fad0841b3614459ed0047f7542d8362e77884f6b6e8a"},
+    {file = "pywin32-312-cp311-cp311-win_arm64.whl", hash = "sha256:b2200a054ca6d6625c4842fc56a4976a4b47f96b73dbe5538c3f813a80359f47"},
+    {file = "pywin32-312-cp312-cp312-win32.whl", hash = "sha256:dab4f65ac9c4e48400a2a0530c46c3c579cd5905ecd11b80692373915269208b"},
+    {file = "pywin32-312-cp312-cp312-win_amd64.whl", hash = "sha256:b457f6d628a47e8a7346ce22acb7e1a46a4a78b52e1d17e1af56871bd19a93bc"},
+    {file = "pywin32-312-cp312-cp312-win_arm64.whl", hash = "sha256:6017c58e12f6809fbb0555b75df144c2922a9ffd18e4b9b5afa863b6c1a9d950"},
+    {file = "pywin32-312-cp313-cp313-win32.whl", hash = "sha256:7a27df850933d16a8eabfbaeb73d52b273e2da667f80d70b01a89d1f6828d02c"},
+    {file = "pywin32-312-cp313-cp313-win_amd64.whl", hash = "sha256:c53e878d15a1c44788082bfe712a905433473aa38f86375b7cf8b45e3acbaaf9"},
+    {file = "pywin32-312-cp313-cp313-win_arm64.whl", hash = "sha256:59aba5d5940842075343a5ddc6b11f1cdf0d1567fe745290359dfbcc7c2eb831"},
+    {file = "pywin32-312-cp314-cp314-win32.whl", hash = "sha256:a77a90fbb6881238d2ca9c6fd797b25817f3768fe78d214a90137ff055a75f5b"},
+    {file = "pywin32-312-cp314-cp314-win_amd64.whl", hash = "sha256:a4dd3a848290ef724347b19f301045831d8e802fa4464f491b98b1e0a081432e"},
+    {file = "pywin32-312-cp314-cp314-win_arm64.whl", hash = "sha256:9fce94568364e0155e6dfb781ac5d95903be8baf28670632beab1b523f300daa"},
+    {file = "pywin32-312-cp315-cp315-win32.whl", hash = "sha256:5c1fbe4a937a73ae9297384a3da38518cbc694c68ad8a809b2e19acd350f03ed"},
+    {file = "pywin32-312-cp315-cp315-win_amd64.whl", hash = "sha256:c2f03a0f73f804a13c2735b99392b0cd426bb4f2c4d0178e5ac966a0f21618d5"},
+    {file = "pywin32-312-cp315-cp315-win_arm64.whl", hash = "sha256:a8597d28f267b39074aef51fa593530082b39cbe5a074226096857b1fed2dfb9"},
+    {file = "pywin32-312-cp39-cp39-win32.whl", hash = "sha256:d620900033cc7531e50727c3c8333091df5dd3ffe6d68cdca38c03f5821408d5"},
+    {file = "pywin32-312-cp39-cp39-win_amd64.whl", hash = "sha256:dc90147579a905b8635e1b0ec6514967dcb07e6e0d9c42f1477feef14cac23bb"},
+    {file = "pywin32-312-cp39-cp39-win_arm64.whl", hash = "sha256:02ebca0f0242b75292e218065004310d6a477407c09fa449bfe4f6022bc0c0fc"},
+]
 
 [[package]]
 name = "pywinrm"
@@ -3444,6 +3779,7 @@ files = [
 certifi = ">=2023.5.7"
 charset_normalizer = ">=2,<4"
 idna = ">=2.5,<4"
+PySocks = {version = ">=1.5.6,!=1.5.7", optional = true, markers = "extra == \"socks\""}
 urllib3 = ">=1.26,<3"
 
 [package.extras]
@@ -3671,21 +4007,6 @@ optional = ["python-socks", "wsaccel"]
 test = ["websockets"]
 
 [[package]]
-name = "wheel"
-version = "0.48.0"
-description = "Command line tool for manipulating wheel files"
-optional = false
-python-versions = ">=3.9"
-groups = ["main"]
-files = [
-    {file = "wheel-0.48.0-py3-none-any.whl", hash = "sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"},
-    {file = "wheel-0.48.0.tar.gz", hash = "sha256:94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"},
-]
-
-[package.dependencies]
-packaging = ">=24.0"
-
-[[package]]
 name = "xmltodict"
 version = "0.14.2"
 description = "Makes working with XML feel like you are working with JSON"
@@ -3853,4 +4174,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.12"
-content-hash = "5ae67a070921312e132d7712b5f0053dca0a06ae9816d71efa1fac21eb57e873"
+content-hash = "7e6fdfc02c8988d826570b1447a661795a376b0951f5a08f07e1282bb87d9bc8"
