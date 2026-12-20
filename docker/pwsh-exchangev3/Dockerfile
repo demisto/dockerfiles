@@ -1,6 +1,6 @@
-# Last modified: 2026-11-09T05:54:27.221724+00:00
+# Last modified: 2026-12-20T16:44:12.032935+00:00
 
-FROM demisto/powershell-ubuntu:7.5.0.14498468
+FROM demisto/powershell-ubuntu:7.5.0.16085467
 
 RUN pwsh -c "Set-PSRepository -Name PSGallery -InstallationPolicy Trusted -ErrorAction Stop"
 # Pin ExchangeOnlineManagement to 3.9.2 - newer versions have an internal Microsoft
