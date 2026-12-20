@@ -1,8 +1,8 @@
-# Last modified: 2026-12-20T16:43:48.600801+00:00
+# Last modified: 2026-12-20T17:08:49.138750+00:00
 
 FROM demisto/crypto:1.0.0.16085467
 
-RUN apk add --no-cache 'openssl>=3.5.8'
+RUN apk add --no-cache 'openssl>=3.5.8' 'busybox>=1.38.0-r13'
 
 COPY requirements.txt .
 
