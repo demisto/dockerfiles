@@ -1,5 +1,5 @@
-# Last modified: 2026-12-10T16:42:53.937675+00:00
-FROM demisto/python3:3.12.16.15725557
+# Last modified: 2026-12-20T16:41:33.239593+00:00
+FROM demisto/python3:3.12.16.16085467
 
 RUN mkdir /var/opt/etl
 
