@@ -1,6 +1,6 @@
-# Last modified: 2026-12-11T04:42:30.028866+00:00
+# Last modified: 2026-12-20T16:43:48.600801+00:00
 
-FROM demisto/crypto:1.0.0.15744606
+FROM demisto/crypto:1.0.0.16085467
 
 RUN apk add --no-cache 'openssl>=3.5.8'
 
