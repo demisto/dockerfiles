@@ -1,5 +1,5 @@
-# Last modified: 2026-12-10T16:42:50.683358+00:00
-FROM demisto/python3:3.12.16.15725557
+# Last modified: 2026-12-20T16:41:31.108049+00:00
+FROM demisto/python3:3.12.16.16085467
 
 COPY requirements.txt .
 COPY bake.js /bake.js
