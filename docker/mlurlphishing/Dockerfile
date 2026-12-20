@@ -1,6 +1,6 @@
-# Last modified: 2026-12-11T16:42:59.784892+00:00
+# Last modified: 2026-12-20T16:42:40.259464+00:00
 
-FROM demisto/python3-deb:3.12.16.15755182
+FROM demisto/python3-deb:3.12.16.16085467
 
 RUN mkdir /model
 COPY ./model_docker.pkl /model/model_docker.pkl
