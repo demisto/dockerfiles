@@ -1,4 +1,4 @@
-# Last modified: 2026-12-11T20:38:08.963411+00:00
+# Last modified: 2026-12-20T16:43:00.665326+00:00
 FROM alpine:3.17.10 as files-src
 RUN mkdir /ml
 COPY ./encrypted_model.b /ml/encrypted_model.b
@@ -12,7 +12,7 @@ RUN unzip /distilled_bert_base_uncased_tokenizer.zip -d /ml \
   && rm /distilled_bert_base_uncased_tokenizer.zip \
   && chmod -R 775 /ml
 
-FROM demisto/python3-deb:3.12.16.15755182
+FROM demisto/python3-deb:3.12.16.16085467
 
 COPY requirements.txt .
 
