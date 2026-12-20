@@ -1,5 +1,5 @@
-# Last modified: 2026-12-09T16:42:27.481089+00:00
-FROM demisto/powershell-ubuntu:7.5.0.14498468
+# Last modified: 2026-12-20T16:44:09.862387+00:00
+FROM demisto/powershell-ubuntu:7.5.0.16085467
 
 RUN mkdir /root/.ssh
 #Supressing the interactive host verification prompt
