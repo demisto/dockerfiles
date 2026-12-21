@@ -285,26 +285,29 @@ typing-extensions = ">=4.0.0"
 
 [[package]]
 name = "azure-kusto-data"
-version = "6.0.6"
-description = "Kusto Data Client"
+version = "7.0.0"
+description = "Kusto Data Client: query Azure Data Explorer and Microsoft Fabric Eventhouse with KQL"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "azure_kusto_data-6.0.6-py3-none-any.whl", hash = "sha256:de9db3e0bc30a317cebe75a7a39ce6deab5b4052ab01f606a6d0977b6a82c2e7"},
-    {file = "azure_kusto_data-6.0.6.tar.gz", hash = "sha256:225321b9d3e9c56f0b46bda6182ffd6cf0e38d721d8ef6638d9a4b2b28fee4e5"},
+    {file = "azure_kusto_data-7.0.0-py3-none-any.whl", hash = "sha256:127b0d78c6a1f319ae20019319cc9c556f8b70eea5801dac9fdd4fbbaa556225"},
+    {file = "azure_kusto_data-7.0.0.tar.gz", hash = "sha256:1a2451c431b12e0806c3313000de642796cfca7d8023207ccff982bd0ebe72bc"},
 ]
 
 [package.dependencies]
 azure-core = ">=1.35.0,<2"
 azure-identity = ">=1.25.3,<2"
+certifi = ">=2026.10.19"
+cryptography = ">=48.0.1"
 ijson = ">=3.4.0,<3.7.0"
 msal = ">=1.35.1,<2"
 python-dateutil = ">=2.9.0"
-requests = ">=2.32.4"
+requests = ">=2.33.0"
+urllib3 = ">=2.8.1"
 
 [package.extras]
-aio = ["aiohttp (>=3.12.15)", "asgiref (>=3.9.1)"]
+aio = ["aiohttp (>=3.14.4)", "asgiref (>=3.9.1)"]
 pandas = ["pandas (>=2.3.1)"]
 
 [[package]]
@@ -1428,25 +1431,25 @@ kerberos = ["pykerberos (>=1.2.1,<2.0.0) ; sys_platform != \"win32\"", "winkerbe
 
 [[package]]
 name = "requests"
-version = "2.32.4"
+version = "2.34.2"
 description = "Python HTTP for Humans."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "requests-2.32.4-py3-none-any.whl", hash = "sha256:27babd3cda2a6d50b30443204ee89830707d396671944c998b5975b031ac2b2c"},
-    {file = "requests-2.32.4.tar.gz", hash = "sha256:27d0316682c8a29834d3264820024b62a36942083d52caf2f14c0591336d3422"},
+    {file = "requests-2.34.2-py3-none-any.whl", hash = "sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"},
+    {file = "requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"},
 ]
 
 [package.dependencies]
-certifi = ">=2017.4.17"
+certifi = ">=2023.5.7"
 charset_normalizer = ">=2,<4"
 idna = ">=2.5,<4"
-urllib3 = ">=1.21.1,<3"
+urllib3 = ">=1.26,<3"
 
 [package.extras]
 socks = ["PySocks (>=1.5.6,!=1.5.7)"]
-use-chardet-on-py3 = ["chardet (>=3.0.2,<6)"]
+use-chardet-on-py3 = ["chardet (>=3.0.2,<8)"]
 
 [[package]]
 name = "requests-ntlm"
