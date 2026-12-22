@@ -1,6 +1,6 @@
-# Last modified: 2026-12-10T16:41:46.961827+00:00
+# Last modified: 2026-12-21T16:41:05.677945+00:00
 
-FROM demisto/python3:3.12.16.15725557
+FROM demisto/python3:3.12.16.16131418
 
 COPY requirements.txt .
 
