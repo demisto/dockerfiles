@@ -1,4 +1,4 @@
-# Last modified: 2026-12-11T00:22:10.393142+00:00
+# Last modified: 2026-12-21T00:18:22.718898+00:00
 FROM python:3.12.16-slim-trixie
 
 RUN echo 'deb http://deb.debian.org/debian trixie-backports main' >> /etc/apt/sources.list

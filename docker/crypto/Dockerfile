@@ -1,8 +1,8 @@
-# Last modified: 2026-12-21T06:02:50.526582+00:00
+# Last modified: 2026-12-21T16:42:17.476650+00:00
 
 # Note: use this image as a base if you are dependent upon cryptography
 # See teams image for an example.
-FROM demisto/python3:3.12.16.16085467
+FROM demisto/python3:3.12.16.16131418
 
 COPY requirements.txt .
 
