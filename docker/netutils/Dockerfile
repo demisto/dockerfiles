@@ -1,7 +1,7 @@
-# Last modified: 2026-12-10T16:42:48.226661+00:00
+# Last modified: 2026-12-22T05:58:42.062814+00:00
 
 
-FROM demisto/python3:3.12.16.15725557
+FROM demisto/python3:3.12.16.16131418
 
 RUN mkdir /opt/scripts
 
