@@ -1,4 +1,4 @@
-# Last modified: 2026-11-08T05:58:46.209600+00:00
+# Last modified: 2026-12-20T06:28:03.246451+00:00
 FROM mcr.microsoft.com/powershell:7.5-ubuntu-22.04
 
 # For the `no supported WSMan client library was found` error when using Ubuntu 20+
