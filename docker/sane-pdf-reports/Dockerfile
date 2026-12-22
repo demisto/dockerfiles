@@ -1,5 +1,5 @@
-# Last modified: 2026-12-20T16:44:28.170875+00:00
-FROM demisto/python3-deb-bullseye:3.12.11.16085467
+# Last modified: 2026-12-21T16:46:29.399978+00:00
+FROM demisto/python3-deb-bullseye:3.12.11.16131418
 
 WORKDIR "/app"
 
