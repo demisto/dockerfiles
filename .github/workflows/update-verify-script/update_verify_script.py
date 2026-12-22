@@ -13,7 +13,7 @@ def main():
 
 def notify_verify_script_files_require_update(changed_files) -> int:
     """
-    This function recommend the user to update the verify.py or verify.ps1 files of docker files that was updated.
+    This function recommend the user to update the verify.py, verify.ps1 or verify.js files of docker files that was updated.
     Args:
         changed_files: the list of files that are being changed in the current pr.
 
@@ -28,11 +28,11 @@ def notify_verify_script_files_require_update(changed_files) -> int:
 
 def list_verify_script_files_require_update(changed_files) -> set:
     """
-     This function lists all the dockers that was updated and their verify.py or verify.ps1 file wasn't updated.
+     This function lists all the dockers that was updated and their verify.py, verify.ps1 or verify.js file wasn't updated.
     Args:
         changed_files: the list of files that are being changed in the current pr.
 
-    Returns: the set of the verify.py or verify.ps1 files that require update.
+    Returns: the set of the verify.py, verify.ps1 or verify.js files that require update.
     """
     updated_dockers = get_updated_dockers(changed_files)
     if updated_dockers:
@@ -63,20 +63,20 @@ def get_updated_dockers(changed_files) -> set:
 
 def get_updated_verify_script_files(changed_files) -> set:
     """
-    This function lists the dockers whose verify.py or verify.ps1 file is being updated at the current pr.
+    This function lists the dockers whose verify.py, verify.ps1 or verify.js file is being updated at the current pr.
 
-    The verify script lives at the docker image root (``docker/<image>/verify.py``
-    or ``docker/<image>/verify.ps1``), alongside the Dockerfile.
+    The verify script lives at the docker image root (``docker/<image>/verify.py``,
+    ``docker/<image>/verify.ps1`` or ``docker/<image>/verify.js``), alongside the Dockerfile.
 
     Args:
         changed_files: the list of files that are being changed in the current pr.
 
-    Returns: the set of dockers whose verify.py or verify.ps1 file is being updated at the current pr.
+    Returns: the set of dockers whose verify.py, verify.ps1 or verify.js file is being updated at the current pr.
     """
     verify_script_files = set()
     for file_path in changed_files:
         parts = file_path.split("/")
-        if len(parts) == 3 and parts[0] == "docker" and parts[2] in ("verify.py", "verify.ps1"):
+        if len(parts) == 3 and parts[0] == "docker" and parts[2] in ("verify.py", "verify.ps1", "verify.js"):
             verify_script_files.add(parts[1])
     return verify_script_files
 
