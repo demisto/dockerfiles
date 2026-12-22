@@ -1,6 +1,6 @@
-# Last modified: 2026-12-11T04:42:34.620155+00:00
+# Last modified: 2026-12-22T05:58:42.062814+00:00
 
-FROM demisto/crypto:1.0.0.15744606
+FROM demisto/crypto:1.0.0.16159732
 
 COPY requirements.txt .
 
