@@ -1,6 +1,6 @@
-# Last modified: 2026-12-22T08:40:01.579157+00:00
+# Last modified: 2026-12-22T16:38:13.972250+00:00
 
-FROM demisto/opencv:1.0.0.16159732
+FROM demisto/opencv:1.0.0.16184205
 
 COPY Pipfile.lock .
 COPY Pipfile .
