@@ -1,5 +1,5 @@
-# Last modified: 2026-12-21T16:44:01.456353+00:00
-FROM demisto/python3-deb:3.12.16.16131418
+# Last modified: 2026-12-22T12:38:42.272610+00:00
+FROM demisto/python3-deb:3.12.16.16159732
 RUN apt-get update && apt-get upgrade -y && apt-get -t trixie-backports install  \
     gcc g++ wget git pkg-config \
     make autoconf automake libtool libpng-dev  \
