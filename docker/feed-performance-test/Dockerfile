@@ -1,5 +1,5 @@
-# Last modified: 2026-12-21T18:09:13.043930+00:00
-FROM demisto/faker3:1.0.0.16131418 AS build
+# Last modified: 2026-12-22T08:39:58.330679+00:00
+FROM demisto/faker3:1.0.0.16159732 AS build
 
 RUN apk upgrade --no-cache busybox
 
