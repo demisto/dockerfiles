@@ -1,5 +1,5 @@
-# Last modified: 2026-12-10T16:43:22.709527+00:00
-FROM demisto/python3:3.12.16.15725557
+# Last modified: 2026-12-21T16:42:26.013447+00:00
+FROM demisto/python3:3.12.16.16131418
 
 # Upgrade all packages to latest
 RUN apk --update --no-cache upgrade
