@@ -1,5 +1,5 @@
-# Last modified: 2026-12-21T16:44:27.192302+00:00
-FROM demisto/python3-deb:3.12.16.16131418
+# Last modified: 2026-12-22T08:38:36.616118+00:00
+FROM demisto/python3-deb:3.12.16.16159732
 # Part of IOT - XSOAR integration project. 
 # See docs at: https://docs.paloaltonetworks.com/iot/iot-security-integration/get-started-with-iot-security-integrations/third-party-integrations-using-on-premises-xsoar#id99b6436d-38d5-464d-9f8f-87bc84d6b628
 
