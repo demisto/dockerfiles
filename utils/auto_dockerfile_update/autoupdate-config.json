@@ -10,6 +10,16 @@
       "name": "python3-ubi",
       "description": "This image should not be automatically updated as its one of the base images for the py3-primary image",
       "permanent" : true
+    },
+    {
+      "name": "stringsifter",
+      "description": "Pinned to Python 3.11, see https://github.com/mandiant/stringsifter/issues/41",
+      "permanent" : true
+    },
+    {
+      "name": "python",
+      "description": "Python 2 image, does not compile on newer alpine versions",
+      "permanent" : true
     }
   ]
 }
