@@ -1,6 +1,8 @@
-# Last modified: 2026-12-22T08:39:47.255316+00:00
+# Last modified: 2026-12-23T11:07:59.636284+00:00
 
 FROM demisto/crypto:1.0.0.15744606
+
+RUN apk --update add --no-cache --upgrade "busybox>=1.38.0-r13"
 
 COPY requirements.txt .
 COPY ansible /home/demisto/ansible
