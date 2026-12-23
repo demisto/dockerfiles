@@ -9,7 +9,7 @@ COPY script.py /perf
 WORKDIR /perf
 RUN python -u script.py
 
-FROM demisto/python3:3.12.16.15725557
+FROM demisto/python3:3.12.16.16131418
 
 RUN apk upgrade --no-cache busybox
 
