@@ -1,10 +1,10 @@
-# Last modified: 2026-12-22T16:38:15.621037+00:00
+# Last modified: 2026-12-28T20:37:19.964153+00:00
 FROM alpine:3.17.10 as files-src
 COPY weights /yolo-coco
 RUN cd yolo-coco \
   && cat yolov3.weights.aa yolov3.weights.ab yolov3.weights.ac yolov3.weights.ad yolov3.weights.ae > yolov3.weights
 
-FROM demisto/opencv:1.0.0.16184205
+FROM demisto/opencv:1.0.0.16426218
 
 COPY requirements.txt .
 COPY yolo-coco /yolo-coco/.
