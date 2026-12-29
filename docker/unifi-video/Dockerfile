@@ -1,5 +1,5 @@
-# Last modified: 2026-12-22T16:38:17.342976+00:00
-FROM demisto/opencv:1.0.0.16184205
+# Last modified: 2026-12-29T00:58:34.974403+00:00
+FROM demisto/opencv:1.0.0.16434050
 
 COPY requirements.txt .
 
