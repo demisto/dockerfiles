@@ -301,6 +301,8 @@ function docker_build {
 
     VERSION=$(prop 'version' '1.0.0')
     VERSION="${VERSION}.${REVISION}"
+    # a fixed tag replaces the version and is overwritten by every build
+    VERSION=$(prop 'tag' "${VERSION}")
     echo "${image_name}: using version: ${VERSION}"
     image_full_name="${DOCKER_ORG}/${image_name}:${VERSION}"
 
