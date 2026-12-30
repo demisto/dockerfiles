@@ -1,4 +1,4 @@
-FROM demisto/taxii2:1.0.0.14199497
+FROM demisto/taxii2:1.0.0.16211938
 
 COPY requirements.txt .
 
