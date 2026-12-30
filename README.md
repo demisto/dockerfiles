@@ -120,7 +120,7 @@ After opening a Pull Request, and in order for the reviewer to understand the co
 The build script will check for a `build.conf` file in the target image directory and will read from it `name=value` properties. Supported properties:
 
 * **version**: The version to use for tagging. Default: `1.0.0`. See [Dynamic Versioning](#dynamic-versioning) for non-static versions. #Note: that additionally, the CI build number is always appended to the version as a revision (for example: `1.0.0.15519`) to create a unique version per build.
-* **tag**: A fixed tag to use as is, without the version and the CI build number (for example: `stable`). Every build overwrites the previous image with this tag. Do not combine with `dynamic_version.sh`.
+* **tag**: Fixed tag to use instead of the version and build number (for example: `stable`). Overwritten by every build.
 * **devonly**: If set the image will be pushed only to the `devdemisto` org in docker hub and will not be pushed to the `demisto` org. Should be used for images which are for development purposes only (such as the image used in CI to build this project).
 * **deprecated**: If set the image will be listed as deprecated in the deprecated_images.json file and the image will be forbidden form using in the integrations/automations.
 * **deprecated_reason**: Free text that explain the deprecation reason.
