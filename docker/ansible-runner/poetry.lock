@@ -910,20 +910,20 @@ typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-containerinstance"
-version = "10.1.0"
-description = "Microsoft Azure Container Instance Client Library for Python"
+version = "12.0.0"
+description = "Microsoft Azure Containerinstance Management Client Library for Python"
 optional = false
-python-versions = ">=3.7"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "azure-mgmt-containerinstance-10.1.0.zip", hash = "sha256:78d437adb28574f448c838ed5f01f9ced378196098061deb59d9f7031704c17e"},
-    {file = "azure_mgmt_containerinstance-10.1.0-py3-none-any.whl", hash = "sha256:ee7977b7b70f2233e44ec6ce8c99027f3f7892bb3452b4bad46df340d9f98959"},
+    {file = "azure_mgmt_containerinstance-12.0.0-py3-none-any.whl", hash = "sha256:20969a21f117f15bb3fd5139addf22e8a282228a70614669ade8eeabbc7ef54a"},
+    {file = "azure_mgmt_containerinstance-12.0.0.tar.gz", hash = "sha256:95d2bc2de6919b23d4fbc33fa5665759b010ea0bb550eb95d08b1eeb80d9591e"},
 ]
 
 [package.dependencies]
-azure-common = ">=1.1,<2.0"
-azure-mgmt-core = ">=1.3.2,<2.0.0"
-isodate = ">=0.6.1,<1.0.0"
+azure-mgmt-core = ">=1.6.0"
+isodate = ">=0.6.1"
+typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "azure-mgmt-containerregistry"
@@ -4174,4 +4174,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.12"
-content-hash = "7e6fdfc02c8988d826570b1447a661795a376b0951f5a08f07e1282bb87d9bc8"
+content-hash = "503d26ba577fe61312f81605580a8497aa0af6fe2dae90d54fb083898db65751"
