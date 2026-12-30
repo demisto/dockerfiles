@@ -1,6 +1,6 @@
-# Last modified: 2026-12-22T08:39:55.393333+00:00
+# Last modified: 2026-12-30T16:37:51.535265+00:00
 
-FROM demisto/btfl-soup:4.15.0.16159732
+FROM demisto/btfl-soup:4.15.0.16530856
 
 COPY requirements.txt .
 
